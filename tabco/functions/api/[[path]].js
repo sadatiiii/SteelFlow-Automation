@@ -75,6 +75,52 @@ export async function onRequest({ request, env }) {
     const page = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>TABCO Gmail connected</title><body style="font:16px system-ui;max-width:760px;margin:8vh auto;padding:24px;background:#101714;color:#f1f4ed"><h1 style="color:#c9f36a">Gmail authorization successful</h1><p>Copy this refresh token and add it to Cloudflare Pages as a Secret named <b>GOOGLE_REFRESH_TOKEN</b>. Do not share it or commit it to GitHub. Then redeploy the Pages project.</p><textarea id="token" readonly style="width:100%;min-height:110px;padding:12px;box-sizing:border-box">${safeToken}</textarea><p><button onclick="navigator.clipboard.writeText(document.getElementById('token').value)" style="padding:12px 18px;background:#c9f36a;border:0;border-radius:8px;font-weight:700">Copy refresh token</button></p><p>After saving the secret, return to <a style="color:#c9f36a" href="/admin/">TABCO Admin</a>.</p></body></html>`;
     return new Response(page, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Set-Cookie": clearState, "X-Content-Type-Options": "nosniff" } });
   }
+  if (path[0] === "inquiries" && request.method === "POST") {
+    if (!sameOrigin(request)) return json({ ok: false, error: "Origin not allowed." }, 403);
+    const db = env.DB;
+    if (!db) return json({ ok: false, error: "D1 binding DB is missing from this Pages deployment." }, 503);
+    try {
+      const input = await request.json();
+      const company = clean(input.company_name, 160);
+      const contact = clean(input.full_name, 120);
+      const email = clean(input.email, 254).toLowerCase();
+      if (company.length < 2 || contact.length < 2 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+        return json({ ok: false, error: "نام شرکت، نام مخاطب و ایمیل معتبر الزامی است." }, 400);
+      }
+      const quantity = input.quantity === "" || input.quantity == null ? null : Number(input.quantity);
+      if (quantity !== null && (!Number.isFinite(quantity) || quantity <= 0)) {
+        return json({ ok: false, error: "مقدار باید عددی بزرگ‌تر از صفر باشد." }, 400);
+      }
+      const existingLead = await db.prepare("SELECT lead_id FROM leads WHERE lower(contact_email)=? ORDER BY updated_at DESC LIMIT 1").bind(email).first();
+      const now = new Date().toISOString();
+      let leadId = existingLead?.lead_id;
+      if (!leadId) {
+        leadId = id("LEAD");
+        await db.prepare(`INSERT INTO leads
+          (lead_id, company_name, website, country, city, contact_name, job_title, contact_email, phone, personalization_note, priority, lead_status, opt_out, notes, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+          .bind(leadId, company, clean(input.website,300), clean(input.country,100), clean(input.city,100),
+            contact, "", email, clean(input.phone,50), "", "Normal", "New", "No",
+            "Created from public website inquiry", now, now).run();
+      }
+      const orderId = id("ORD");
+      const size = clean(input.product_size, 40);
+      const requestType = clean(input.request_type, 40) || "quotation";
+      const product = "Square twisted bar for grating" + (size ? " — " + size : "");
+      const notes = ["Website inquiry type: " + requestType, clean(input.note, 2800)].filter(Boolean).join("\\n\\n").slice(0,3000);
+      await db.prepare(`INSERT INTO orders
+        (order_id, lead_id, customer_name, contact_name, contact_email, contact_phone, product, quantity, unit, order_status, shipping_status, forwarder, tracking_number, order_date, expected_ship_date, created_at, updated_at, notes)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+        .bind(orderId, leadId, company, contact, email, clean(input.phone,50), product, quantity,
+          clean(input.unit,20) || "kg", requestType === "quotation" ? "Quotation" : "Needs Details",
+          "Pending", "", "", null, null, now, now, notes).run();
+      await logActivity(db, { lead_id: leadId, order_id: orderId, activity_type: "Website inquiry received", contact_channel: "Website", message_summary: "New " + requestType + " request for " + product, outcome: "Saved for follow-up" });
+      return json({ ok: true, lead_id: leadId, order_id: orderId }, 201);
+    } catch (error) {
+      console.error("TABCO public inquiry error:", error);
+      return json({ ok: false, error: "ثبت درخواست انجام نشد. لطفاً کمی بعد دوباره تلاش کنید." }, 500);
+    }
+  }
   if (path[0] !== "admin") return json({ ok: false, error: "API route not found." }, 404);
   if (!sameOrigin(request)) return json({ ok: false, error: "Origin not allowed." }, 403);
   const db = env.DB;
