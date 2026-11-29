@@ -39,6 +39,10 @@
         <label><span data-t="country">کشور</span><input name="country" maxlength="100" autocomplete="country-name"></label>
         <label><span data-t="city">شهر</span><input name="city" maxlength="100" autocomplete="address-level2"></label>
         <label class="full"><span data-t="website">وب‌سایت شرکت</span><input name="website" type="url" maxlength="300" placeholder="https://"></label>
+        <label><span data-t="requestType">نوع درخواست</span><select name="request_type"><option value="quotation" data-t="requestQuote">استعلام قیمت</option><option value="meeting" data-t="requestMeeting">درخواست جلسه / مذاکره</option><option value="technical" data-t="requestTechnical">پرسش فنی</option></select></label>
+        <label><span data-t="size">ابعاد موردنیاز</span><select name="product_size"><option value="" data-t="sizeAny">نیازمند مشاوره</option><option value="4x4 mm">4×4 mm</option><option value="5x5 mm">5×5 mm</option><option value="6x6 mm">6×6 mm</option><option value="8x8 mm">8×8 mm</option><option value="10x10 mm">10×10 mm</option></select></label>
+        <label><span data-t="quantity">مقدار تقریبی</span><input name="quantity" type="number" min="1" step="any" inputmode="decimal" placeholder="مثلاً 1000"></label>
+        <label><span data-t="unit">واحد مقدار</span><select name="unit"><option value="kg">کیلوگرم</option><option value="tonne">تن</option></select></label>
         <label class="full"><span data-t="note">توضیحات / نیاز پروژه</span><textarea name="note" rows="5" maxlength="3000"></textarea></label>
         <button class="btn inquiry-submit" type="submit" id="submitButton" data-t="submit">ارسال درخواست <span>↗</span></button>
         <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
