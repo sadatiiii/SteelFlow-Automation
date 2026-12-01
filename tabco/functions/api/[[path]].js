@@ -338,17 +338,39 @@ export async function onRequest({ request, env }) {
         "Related request/order: " + JSON.stringify(order ? {id:order.order_id,product:order.product,quantity:order.quantity,unit:order.unit,status:order.order_status,notes:order.notes} : null),
         "Requested email sequence number: " + String((await db.prepare("SELECT COALESCE(MAX(email_number),0)+1 AS n FROM emails WHERE lead_id=?").bind(leadId).first())?.n || 1)
       ].join("\n\n");
-      const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=" + encodeURIComponent(geminiKey), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ role: "user", parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: "application/json", responseSchema: {
-            type: "OBJECT", properties: { subject: { type: "STRING" }, body: { type: "STRING" } },
-            required: ["subject", "body"]
-          } }
-        })
+      // Retry temporary Gemini server/network failures with exponential backoff.
+      // Four total attempts: wait 2s, 4s, then 8s between attempts.
+      const geminiRequestBody = JSON.stringify({
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: "application/json", responseSchema: {
+          type: "OBJECT", properties: { subject: { type: "STRING" }, body: { type: "STRING" } },
+          required: ["subject", "body"]
+        } }
       });
+      let response = null;
+      let networkError = null;
+      const maxRetries = 4;
+      for (let attempt = 1; attempt <= maxRetries; attempt++) {
+        try {
+          response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=" + encodeURIComponent(geminiKey), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: geminiRequestBody
+          });
+          networkError = null;
+          if (response.ok || response.status < 500 || attempt === maxRetries) break;
+          console.error("Gemini temporary server error; retrying:", response.status, "attempt", attempt);
+        } catch (error) {
+          networkError = error;
+          console.error("Gemini network error; retrying:", String(error), "attempt", attempt);
+          if (attempt === maxRetries) break;
+        }
+        await new Promise(resolve => setTimeout(resolve, 1000 * (2 ** attempt)));
+      }
+      if (!response) {
+        console.error("Gemini request failed after retries:", networkError);
+        return json({ ok: false, error: "ارتباط با Gemini پس از چند تلاش ناموفق بود. لطفاً کمی بعد دوباره تلاش کنید." }, 502);
+      }
       const generated = await response.json().catch(() => ({}));
       if (!response.ok) {
         console.error("Gemini API error:", generated);
