@@ -352,7 +352,7 @@ export async function onRequest({ request, env }) {
       const maxRetries = 4;
       for (let attempt = 1; attempt <= maxRetries; attempt++) {
         try {
-          response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=" + encodeURIComponent(geminiKey), {
+          response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=" + encodeURIComponent(geminiKey), {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: geminiRequestBody
