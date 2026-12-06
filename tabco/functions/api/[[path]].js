@@ -319,27 +319,44 @@ export async function onRequest({ request, env }) {
     if (route[0] === "emails" && route[1] === "generate" && method === "POST") {
       const input = await body();
       const leadId = clean(input.lead_id, 80);
+      const emailId = clean(input.email_id, 80);
       if (!leadId) return json({ ok: false, error: "ابتدا مشتری را انتخاب کنید." }, 400);
       const geminiKey = env.GEMINI_API_KEY || env.GOOGLE_GEMINI_API_KEY || env.GOOGLE_API_KEY;
       if (!geminiKey) return json({ ok: false, error: "کلید Gemini در Cloudflare پیدا نشد. نام Secret را GEMINI_API_KEY قرار دهید." }, 503);
       const lead = await db.prepare("SELECT * FROM leads WHERE lead_id=?").bind(leadId).first();
       if (!lead || !lead.contact_email) return json({ ok: false, error: "مشتری یا ایمیل معتبر پیدا نشد." }, 400);
+      let existingEmail = null;
+      if (emailId) {
+        existingEmail = await db.prepare("SELECT * FROM emails WHERE email_id=? AND lead_id=?").bind(emailId,leadId).first();
+        if (!existingEmail) return json({ ok: false, error: "پیش‌نویس موردنظر پیدا نشد." }, 404);
+        if (existingEmail.send_status !== "Draft") return json({ ok: false, error: "ایمیل ارسال‌شده قابل بازنویسی نیست." }, 409);
+      }
       const order = input.order_id
         ? await db.prepare("SELECT * FROM orders WHERE order_id=? AND lead_id=?").bind(clean(input.order_id,80),leadId).first()
         : await db.prepare("SELECT * FROM orders WHERE lead_id=? AND is_archived=0 ORDER BY created_at DESC LIMIT 1").bind(leadId).first();
+      const conversation = Array.isArray(input.conversation)
+        ? input.conversation.slice(-30).map(item => ({ role: item?.role === "assistant" ? "assistant" : "user", text: clean(item?.text,1600) })).filter(item => item.text)
+        : [];
+      const currentSubject = clean(input.current_subject,240) || existingEmail?.email_subject || "";
+      const currentBody = clean(input.current_body,12000) || existingEmail?.email_body || "";
+      const instructions = conversation.length
+        ? conversation.map((item,index) => (item.role === "user" ? "Manager instruction " : "Assistant note ") + (index+1) + ": " + item.text).join("\n")
+        : "No additional manager instructions were supplied. Draft or improve the email using only verified context.";
       const prompt = [
-        "You are the professional B2B sales correspondence assistant for TABCO, an industrial manufacturer/supplier of square twisted bars used in grating.",
-        "Write a concise, credible first-contact or follow-up email in English unless the customer data clearly indicates another language.",
-        "Never invent prices, certifications, delivery dates, stock, customer history, technical capabilities, or promises.",
-        "Use only facts supplied below. If details are missing, ask clear questions instead of making assumptions.",
+        "You are TABCO's professional B2B email-writing assistant. You write and revise emails for an industrial manufacturer of square twisted bars used in grating.",
+        "The manager may send multiple conversational instructions over several turns. Treat all manager instructions below as cumulative context. Apply the latest requested changes while preserving earlier instructions unless they explicitly conflict; if they conflict, follow the latest manager instruction.",
+        "The manager's explicit factual statements (including price, currency, technical details, delivery terms, and corrections) are authorized facts for THIS email. Use them accurately and do not silently change units or currency. Never invent any other prices, certifications, delivery dates, stock, customer history, technical capabilities, or promises.",
+        "If the manager asks to correct a specific paragraph, sentence, tone, language, or detail, revise the email accordingly. Keep all unrelated correct content. Return a complete updated email, not an explanation.",
+        "Write concise, credible B2B correspondence. Default to English unless the manager requests another language or the customer context clearly indicates another language.",
         "Return ONLY valid JSON with exactly two string properties: subject and body. No markdown fences.",
-        "TABCO brand context: industrial precision, professional long-term cooperation, product: square twisted bar for grating; known sizes may include 4x4, 5x5, 6x6, 8x8, 10x10 mm. Do not claim every size is currently available.",
+        "TABCO context: square twisted bar for grating; known size options may include 4x4, 5x5, 6x6, 8x8, 10x10 mm. Do not claim every size is currently available.",
         "Customer: " + JSON.stringify({company:lead.company_name,contact:lead.contact_name,email:lead.contact_email,country:lead.country,city:lead.city,website:lead.website,notes:lead.notes,personalization:lead.personalization_note}),
         "Related request/order: " + JSON.stringify(order ? {id:order.order_id,product:order.product,quantity:order.quantity,unit:order.unit,status:order.order_status,notes:order.notes} : null),
-        "Requested email sequence number: " + String((await db.prepare("SELECT COALESCE(MAX(email_number),0)+1 AS n FROM emails WHERE lead_id=?").bind(leadId).first())?.n || 1)
+        "Current email subject: " + currentSubject,
+        "Current email body: " + currentBody,
+        "Conversation and manager instructions:\n" + instructions,
+        "Requested email sequence number: " + String(existingEmail?.email_number || (await db.prepare("SELECT COALESCE(MAX(email_number),0)+1 AS n FROM emails WHERE lead_id=?").bind(leadId).first())?.n || 1)
       ].join("\n\n");
-      // Retry temporary Gemini server/network failures with exponential backoff.
-      // Four total attempts: wait 2s, 4s, then 8s between attempts.
       const geminiRequestBody = JSON.stringify({
         contents: [{ role: "user", parts: [{ text: prompt }] }],
         generationConfig: { responseMimeType: "application/json", responseSchema: {
@@ -347,15 +364,12 @@ export async function onRequest({ request, env }) {
           required: ["subject", "body"]
         } }
       });
-      let response = null;
-      let networkError = null;
+      let response = null, networkError = null;
       const maxRetries = 4;
       for (let attempt = 1; attempt <= maxRetries; attempt++) {
         try {
           response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=" + encodeURIComponent(geminiKey), {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: geminiRequestBody
+            method: "POST", headers: { "Content-Type": "application/json" }, body: geminiRequestBody
           });
           networkError = null;
           if (response.ok || response.status < 500 || attempt === maxRetries) break;
@@ -382,12 +396,22 @@ export async function onRequest({ request, env }) {
       try { draft = JSON.parse(rawText); } catch { return json({ ok: false, error: "فرمت پاسخ Gemini معتبر نبود؛ دوباره تلاش کنید." }, 502); }
       const subject = clean(draft.subject,240), emailBody = clean(draft.body,12000);
       if (!subject || !emailBody) return json({ ok: false, error: "Gemini موضوع یا متن ایمیل را تولید نکرد." }, 502);
-      const n = await db.prepare("SELECT COALESCE(MAX(email_number),0)+1 AS n FROM emails WHERE lead_id=?").bind(leadId).first();
-      const emailId = id("EML"), now = new Date().toISOString();
-      await db.prepare("INSERT INTO emails (email_id, lead_id, email_number, recipient_email, email_subject, email_body, send_status, created_at) VALUES (?, ?, ?, ?, ?, ?, 'Draft', ?)")
-        .bind(emailId, leadId, n.n, lead.contact_email, subject, emailBody, now).run();
-      await logActivity(db, { lead_id: leadId, order_id: order?.order_id, activity_type: "AI email drafted", contact_channel: "Gemini", message_summary: "Gemini generated email draft #" + n.n, outcome: "Awaiting admin review" });
-      return json({ ok: true, email_id: emailId, email_number: n.n, recipient_email: lead.contact_email, email_subject: subject, email_body: emailBody }, 201);
+      const now = new Date().toISOString();
+      let savedEmailId, emailNumber;
+      if (existingEmail) {
+        await db.prepare("UPDATE emails SET email_subject=?, email_body=? WHERE email_id=? AND send_status='Draft'")
+          .bind(subject,emailBody,emailId).run();
+        savedEmailId = emailId;
+        emailNumber = existingEmail.email_number;
+      } else {
+        const n = await db.prepare("SELECT COALESCE(MAX(email_number),0)+1 AS n FROM emails WHERE lead_id=?").bind(leadId).first();
+        savedEmailId = id("EML");
+        emailNumber = n?.n || 1;
+        await db.prepare("INSERT INTO emails (email_id, lead_id, email_number, recipient_email, email_subject, email_body, send_status, created_at) VALUES (?, ?, ?, ?, ?, ?, 'Draft', ?)")
+          .bind(savedEmailId, leadId, emailNumber, lead.contact_email, subject, emailBody, now).run();
+      }
+      await logActivity(db, { lead_id: leadId, order_id: order?.order_id, activity_type: existingEmail ? "AI email revised" : "AI email drafted", contact_channel: "Gemini", message_summary: existingEmail ? "Gemini revised email draft #" + emailNumber : "Gemini generated email draft #" + emailNumber, outcome: "Awaiting admin review" });
+      return json({ ok: true, email_id: savedEmailId, email_number: emailNumber, recipient_email: lead.contact_email, email_subject: subject, email_body: emailBody }, existingEmail ? 200 : 201);
     }
 
     if (route[0] === "emails" && route.length === 1 && method === "GET") {
