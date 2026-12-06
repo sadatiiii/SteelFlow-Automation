@@ -172,6 +172,28 @@
     }
   }
 
+  function setupNavMenu() {
+    const button = document.getElementById("navMenuToggle");
+    const menu = document.getElementById("mainNav");
+    if (!button || !menu) return;
+    const close = () => {
+      menu.classList.remove("is-open");
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-label", state.lang === "fa" ? "باز کردن منو" : "Open menu");
+    };
+    button.addEventListener("click", () => {
+      const open = !menu.classList.contains("is-open");
+      menu.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", open ? (state.lang === "fa" ? "بستن منو" : "Close menu") : (state.lang === "fa" ? "باز کردن منو" : "Open menu"));
+    });
+    menu.querySelectorAll("a").forEach(link => link.addEventListener("click", close));
+    document.addEventListener("keydown", event => { if (event.key === "Escape") close(); });
+    document.addEventListener("click", event => {
+      if (!menu.contains(event.target) && !button.contains(event.target)) close();
+    });
+  }
+
   function setupThemeToggle() {
     const root = document.documentElement;
     const button = document.getElementById("themeToggle");
@@ -224,6 +246,7 @@
     applyLanguage();
     setupLangToggle();
     setupThemeToggle();
+    setupNavMenu();
     setupReveal();
 
   }
