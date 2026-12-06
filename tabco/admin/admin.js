@@ -1,6 +1,6 @@
 (() => {
   const $ = (id) => document.getElementById(id);
-  const state = { tab: document.body.dataset.defaultTab || "overview", leads: [], orders: [], emails: [], editingOrder: null, editingEmail: null };
+  const state = { tab: document.body.dataset.defaultTab || "overview", leads: [], orders: [], emails: [], editingOrder: null, editingEmail: null, emailChat: [] };
   const titles = { overview:"نمای کلی", leads:"مشتری‌ها و سرنخ‌ها", orders:"مدیریت سفارش‌ها", emails:"مرکز ایمیل‌ها", activity:"تاریخچه فعالیت‌ها" };
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   const date = (v) => { if (!v) return "—"; const d = new Date(v); return Number.isNaN(d.getTime()) ? esc(v) : d.toLocaleString("fa-IR",{dateStyle:"medium",timeStyle:"short"}); };
@@ -91,6 +91,8 @@
   }
   function openEmailEditor(email) {
     state.editingEmail=email?.email_id||null;
+    state.emailChat=[];
+    renderEmailChat();
     const f=$("emailForm");f.reset();
     if(email){f.elements.lead_id.value=email.lead_id;f.elements.email_subject.value=email.email_subject||"";f.elements.email_body.value=email.email_body||"";}
     $("emailRecipient").value=email?.recipient_email||"";
@@ -149,21 +151,52 @@
       }finally{btn.disabled=false;}
     }catch(err){toast(err.message,true);$("emailAiStatus").textContent=err.message;}
   };
-  $("generateEmailBtn").onclick=async()=>{
+  function renderEmailChat(){
+    const box=$("emailChatMessages");if(!box)return;
+    box.innerHTML="";
+    if(!state.emailChat.length){const empty=document.createElement("div");empty.className="chat-empty";empty.textContent="مثلاً بنویس: «قیمت هر کیلو ۸۰۰ تومان است و این موضوع را در پاراگراف دوم ذکر کن.»";box.appendChild(empty);return;}
+    state.emailChat.forEach(item=>{const bubble=document.createElement("div");bubble.className="chat-message "+(item.role==="user"?"user":"assistant");bubble.textContent=item.text;box.appendChild(bubble);});
+    box.scrollTop=box.scrollHeight;
+  }
+  async function runEmailAssistant(userMessage=""){
     const leadId=$("emailLead").value;
     if(!leadId){toast("ابتدا مشتری را انتخاب کن.",true);return;}
-    const btn=$("generateEmailBtn"), status=$("emailAiStatus");
-    btn.disabled=true;status.textContent="Gemini در حال نوشتن پیش‌نویس است…";
+    if(userMessage){state.emailChat.push({role:"user",text:userMessage});renderEmailChat();}
+    const generateBtn=$("generateEmailBtn"),chatBtn=$("emailChatSend"),status=$("emailAiStatus");
+    generateBtn.disabled=true;chatBtn.disabled=true;status.textContent="Gemini در حال بررسی پیام‌ها و اصلاح پیش‌نویس است…";
     try{
-      const d=await api("emails/generate",{method:"POST",body:JSON.stringify({lead_id:leadId})});
+      const data={
+        lead_id:leadId,
+        email_id:state.editingEmail||undefined,
+        current_subject:$("emailForm").elements.email_subject.value,
+        current_body:$("emailForm").elements.email_body.value,
+        conversation:state.emailChat
+      };
+      const d=await api("emails/generate",{method:"POST",body:JSON.stringify(data)});
+      state.editingEmail=d.email_id;
+      $("emailForm").elements.email_subject.value=d.email_subject;
+      $("emailForm").elements.email_body.value=d.email_body;
+      $("emailRecipient").value=d.recipient_email||$("emailRecipient").value;
       await loadEmails();
-      const email=state.emails.find(x=>x.email_id===d.email_id)||d;
-      openEmailEditor(email);
-      status.textContent="پیش‌نویس با Gemini تولید و در D1 ذخیره شد؛ می‌توانی ویرایشش کنی.";
-      toast("پیش‌نویس Gemini آماده شد.");
-    }catch(err){status.textContent=err.message;toast(err.message,true);}
-    finally{btn.disabled=false;}
+      if(userMessage)state.emailChat.push({role:"assistant",text:"پیش‌نویس با درنظرگرفتن پیام شما به‌روزرسانی شد."});
+      renderEmailChat();
+      status.textContent="پیش‌نویس به‌روزرسانی شد؛ قبل از ذخیره یا ارسال، متن را بررسی کن.";
+      toast("پیش‌نویس ایمیل به‌روزرسانی شد.");
+    }catch(err){
+      status.textContent=err.message;toast(err.message,true);
+      if(userMessage){state.emailChat.push({role:"assistant",text:"اعمال این دستور انجام نشد: "+err.message});renderEmailChat();}
+    }finally{generateBtn.disabled=false;chatBtn.disabled=false;}
+  }
+  $("generateEmailBtn").onclick=()=>runEmailAssistant();
+  $("emailChatSend").onclick=()=>{
+    const input=$("emailChatInput"),message=input.value.trim();
+    if(!message)return;
+    input.value="";
+    runEmailAssistant(message);
   };
+  $("emailChatInput").addEventListener("keydown",event=>{
+    if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();$("emailChatSend").click();}
+  });
   $("closeEmailEditor").onclick=$("cancelEmail").onclick=()=>{$("emailEditor").hidden=true;};
   $("emailLead").onchange=()=>{const l=state.leads.find(x=>x.lead_id===$("emailLead").value);$("emailRecipient").value=l?.contact_email||"";};
   $("emailForm").onsubmit=async e=>{e.preventDefault();const data=payload(e.currentTarget);try{if(state.editingEmail)await api("emails/"+encodeURIComponent(state.editingEmail),{method:"PATCH",body:JSON.stringify(data)});else await api("emails",{method:"POST",body:JSON.stringify(data)});toast("پیش‌نویس در D1 ذخیره شد.");$("emailEditor").hidden=true;await loadEmails();await loadOverview();}catch(err){toast(err.message,true);}};
