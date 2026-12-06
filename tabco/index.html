@@ -14,16 +14,23 @@
       <img src="assets/logo.jpeg" alt="لوگوی تابکو" class="logo" />
       <div><strong>TABCO<span class="brand-dot">.</span></strong><p class="tagline" data-i18n="tagline">راهکار صنعتی، تولید دقیق</p></div>
     </a>
-    <nav class="nav" aria-label="ناوبری اصلی">
-      <a href="#catalog" data-i18n="nav_products">کاتالوگ محصول</a>
-      <a href="#advantages" data-i18n="nav_about">مزایا</a>
-      <a href="#specs" data-i18n="nav_specs">مشخصات</a>
-      <a href="#collab" data-i18n="nav_collab">درخواست همکاری</a>
-      <a href="analysis.html" data-i18n="nav_analysis">تحلیل فاز اول</a>
-      <a href="phase2.html">تحلیل فاز دوم</a>
-      <button id="themeToggle" class="icon-btn" type="button" aria-label="تغییر تم" title="تغییر تم"><span id="themeIcon">☼</span></button>
-      <button id="langToggle" class="btn secondary lang-btn" type="button">EN</button>
-    </nav>
+    <div class="nav-wrap">
+      <button id="navMenuToggle" class="nav-menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="mainNav" aria-label="ناوبری اصلی">
+        <a href="#catalog" data-i18n="nav_products">کاتالوگ محصول</a>
+        <a href="#advantages" data-i18n="nav_about">مزایا</a>
+        <a href="#specs" data-i18n="nav_specs">مشخصات</a>
+        <a href="#collab" data-i18n="nav_collab">درخواست همکاری</a>
+        <a href="analysis.html" data-i18n="nav_analysis">تحلیل فاز اول</a>
+        <a href="phase2.html">تحلیل فاز دوم</a>
+        <div class="nav-tools">
+          <button id="themeToggle" class="icon-btn" type="button" aria-label="تغییر تم" title="تغییر تم"><span id="themeIcon">☼</span></button>
+          <button id="langToggle" class="btn secondary lang-btn" type="button">EN</button>
+        </div>
+      </nav>
+    </div>
   </header>
 
   <main>
