@@ -457,3 +457,10 @@ button:disabled,.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .catalog-disclaimer{font-size:.68rem;color:var(--muted);line-height:1.9}
 @media(max-width:950px){.catalog-columns{grid-template-columns:1fr 1fr}.catalog-order{grid-column:1/-1}}
 @media(max-width:620px){.catalog-section{margin-bottom:75px}.catalog-columns{grid-template-columns:1fr}.catalog-order{grid-column:auto}.catalog-column{padding:18px}.catalog-page-heading{margin-bottom:23px}.catalog-capacity{align-items:flex-start;flex-direction:column}.topbar{width:calc(100% - 20px);padding:10px 12px}.brand{gap:8px}.logo{width:40px;height:40px}.brand strong{font-size:1.08rem}.tagline{font-size:.65rem}}
+
+
+/* Keep appearance and language controls clearly visible at the top of the hamburger menu. */
+.nav-tools{width:100%;box-sizing:border-box;justify-content:flex-start;gap:10px;padding:4px 4px 12px;margin:0 0 6px;border-top:0;border-bottom:1px solid var(--border)}
+.nav-tools #themeToggle{width:auto;min-width:76px;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;font-size:1rem}
+.nav-tool-label{font-size:.78rem;font-weight:700}
+.nav-tools #langToggle{height:38px;min-width:58px;padding:0 12px}
