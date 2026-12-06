@@ -388,3 +388,20 @@ select option{background:var(--panel-solid);color:var(--text)}
 button:disabled,.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
 @media(max-width:800px){.catalog-layout{grid-template-columns:1fr}.catalog-media video{min-height:240px}.process-steps{grid-template-columns:1fr}}
 @media(max-width:620px){.catalog-section{margin-bottom:75px}.catalog-media,.catalog-details,.catalog-process{padding:17px}.catalog-facts li{align-items:flex-start;flex-direction:column;gap:3px}}
+
+/* Compact accessible hamburger navigation */
+.topbar{gap:14px}
+.nav-wrap{position:relative;display:flex;align-items:center}
+.nav-menu-toggle{width:44px;height:42px;border:1px solid var(--border);border-radius:12px;background:var(--panel-solid);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.nav-menu-toggle span{display:block;width:19px;height:2px;border-radius:4px;background:var(--text);transition:transform .2s,opacity .2s}
+.nav-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+.nav-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.nav{position:absolute;top:calc(100% + 12px);inset-inline-end:0;display:none;align-items:stretch;flex-direction:column;gap:4px;width:min(290px,calc(100vw - 32px));padding:12px;border:1px solid var(--border);border-radius:17px;background:var(--panel-solid);box-shadow:var(--shadow);z-index:80}
+.nav.is-open{display:flex}
+.nav>a{display:block;padding:11px 13px;border-radius:10px;font-size:.88rem}
+.nav>a:hover{background:color-mix(in srgb,var(--brand) 10%,transparent)}
+.nav-tools{display:flex;align-items:center;gap:9px;padding:8px 10px 3px;border-top:1px solid var(--border);margin-top:5px}
+.nav-tools .lang-btn{min-width:52px}
+.nav-menu-toggle:focus-visible,.nav a:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+@media(max-width:620px){.topbar{width:calc(100% - 20px);padding:9px 12px;top:7px;margin-top:7px}.tagline{font-size:.64rem}.logo{width:42px;height:42px}}
