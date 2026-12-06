@@ -155,7 +155,7 @@
   function renderEmailChat(){
     const box=$("emailChatMessages");if(!box)return;
     box.innerHTML="";
-    if(!state.emailChat.length){const empty=document.createElement("div");empty.className="chat-empty";empty.textContent="مثلاً بنویس: «قیمت هر کیلو ۸۰۰ تومان است و این موضوع را در پاراگراف دوم ذکر کن.»";box.appendChild(empty);return;}
+    if(!state.emailChat.length)return;
     state.emailChat.forEach(item=>{const bubble=document.createElement("div");bubble.className="chat-message "+(item.role==="user"?"user":"assistant");bubble.textContent=item.text;box.appendChild(bubble);});
     box.scrollTop=box.scrollHeight;
   }
