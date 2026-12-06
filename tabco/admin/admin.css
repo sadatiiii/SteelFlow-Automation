@@ -68,3 +68,19 @@ body.admin-app:before{opacity:.55;background-size:56px 56px;mask-image:linear-gr
 .admin-app button:focus-visible,.admin-app a:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
 html[data-theme="light"] .admin-app .sidebar{background:rgba(255,255,255,.82)}
 @media(max-width:720px){.admin-app .sidebar{background:var(--panel);backdrop-filter:blur(18px)}}
+
+/* Conversational email drafting */
+.email-chat{border:1px solid var(--adm-line);border-radius:15px;padding:16px;background:var(--adm-panel2);min-width:0}
+.email-chat-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.email-chat-heading h4{margin:5px 0;font-size:15px}
+.email-chat-heading p{margin:0;color:var(--adm-muted);font-size:11px;line-height:1.8}
+.chat-live{font-size:10px;color:var(--adm-accent);border:1px solid var(--adm-line);padding:5px 9px;border-radius:30px;white-space:nowrap}
+.email-chat-messages{display:flex;flex-direction:column;gap:9px;max-height:230px;overflow:auto;padding:13px 2px}
+.chat-empty{padding:12px;border:1px dashed var(--adm-line);border-radius:10px;color:var(--adm-muted);font-size:12px;line-height:1.9}
+.chat-message{max-width:92%;padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-message.user{align-self:flex-start;background:color-mix(in srgb,var(--adm-accent) 15%,var(--adm-panel));border:1px solid color-mix(in srgb,var(--adm-accent) 30%,var(--adm-line))}
+.chat-message.assistant{align-self:flex-end;background:var(--adm-panel);border:1px solid var(--adm-line)}
+.email-chat-compose{display:flex;align-items:stretch;gap:9px}
+.email-chat-compose textarea{flex:1;min-width:0;resize:vertical;min-height:54px;background:var(--adm-panel);color:var(--adm-text);border:1px solid var(--adm-line);border-radius:10px;padding:10px;font:inherit;font-size:12px}
+.email-chat-compose button{white-space:nowrap;align-self:stretch}
+@media(max-width:720px){.email-chat{padding:12px}.email-chat-compose{flex-direction:column}.email-chat-compose button{width:100%;min-height:42px}.chat-message{max-width:100%}}
