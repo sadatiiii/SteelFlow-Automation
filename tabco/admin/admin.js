@@ -103,6 +103,7 @@
     f.querySelector('button[type="submit"]').hidden=readOnly;
     $("sendEmailBtn").hidden=readOnly || !email?.email_id;
     $("generateEmailBtn").hidden=readOnly;
+    $("emailChat").hidden=readOnly;
     $("emailAiStatus").textContent=readOnly?"این ایمیل ارسال شده و فقط قابل مشاهده است.":"پیش‌نویس را بررسی و ویرایش کن؛ ارسال فقط با تأیید خودت انجام می‌شود.";
     $("emailEditor").querySelector("h3").textContent=readOnly?"مشاهده ایمیل ارسال‌شده":"ویرایش پیش‌نویس";
     $("emailEditor").hidden=false;$("emailEditor").scrollIntoView({behavior:"smooth",block:"start"});
