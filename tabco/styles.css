@@ -464,3 +464,13 @@ button:disabled,.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .nav-tools #themeToggle{width:auto;min-width:76px;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;font-size:1rem}
 .nav-tool-label{font-size:.78rem;font-weight:700}
 .nav-tools #langToggle{height:38px;min-width:58px;padding:0 12px}
+
+
+/* Make the product catalog the clearest next step from the homepage. */
+.catalog-nav-cta{white-space:nowrap;min-height:42px;padding:0 16px;font-size:.82rem;margin-inline-start:12px}
+.hero-actions .hero-catalog-cta{min-height:54px;padding-inline:24px}
+@media(max-width:620px){
+  .catalog-nav-cta{min-height:39px;padding:0 10px;font-size:.72rem;margin-inline-start:7px}
+  .hero-actions{align-items:stretch;flex-wrap:wrap}
+  .hero-actions .btn{justify-content:center}
+}
