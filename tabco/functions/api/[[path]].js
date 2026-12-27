@@ -37,6 +37,16 @@ async function requireAdmin(request, db) {
     .bind(hash, new Date().toISOString()).first();
   return row || null;
 }
+async function getOverview(db) {
+  const [leads, orders, drafts, sent, recent] = await Promise.all([
+    db.prepare("SELECT COUNT(*) AS n FROM leads").first(),
+    db.prepare("SELECT COUNT(*) AS n FROM orders WHERE is_archived=0").first(),
+    db.prepare("SELECT COUNT(*) AS n FROM emails WHERE send_status='Draft'").first(),
+    db.prepare("SELECT COUNT(*) AS n FROM emails WHERE send_status='Sent'").first(),
+    db.prepare("SELECT activity_id, activity_date, activity_type, message_summary, outcome FROM activity_log ORDER BY activity_date DESC LIMIT 8").all()
+  ]);
+  return { stats: { leads: leads.n, orders: orders.n, drafts: drafts.n, sent: sent.n }, recent: recent.results || [] };
+}
 async function logActivity(db, values) {
   await db.prepare(`INSERT INTO activity_log
     (activity_id, lead_id, order_id, activity_date, activity_type, contact_channel, message_summary, outcome, next_action, next_action_date, notes)
@@ -161,12 +171,15 @@ export async function onRequest({ request, env }) {
       await db.prepare("INSERT INTO admin_sessions (session_id_hash, user_id, expires_at) VALUES (?, ?, ?)")
         .bind(await digest(token), user.user_id, expires).run();
       await db.prepare("UPDATE admin_users SET last_login_at=? WHERE user_id=?").bind(new Date().toISOString(), user.user_id).run();
-      return json({ ok: true, user: { username: user.username } }, 200, { "Set-Cookie": setCookie(token, SESSION_DAYS * 86400) });
+      const overview = await getOverview(db);
+      return json({ ok: true, user: { username: user.username }, overview }, 200, { "Set-Cookie": setCookie(token, SESSION_DAYS * 86400) });
     }
 
     if (route[0] === "session" && method === "GET") {
       const admin = await requireAdmin(request, db);
-      return admin ? json({ ok: true, user: { username: admin.username } }) : json({ ok: false }, 401);
+      if (!admin) return json({ ok: false }, 401);
+      const overview = await getOverview(db);
+      return json({ ok: true, user: { username: admin.username }, overview });
     }
     if (route[0] === "logout" && method === "POST") {
       const token = cookieValue(request, COOKIE);
@@ -194,14 +207,7 @@ export async function onRequest({ request, env }) {
     }
 
     if (route[0] === "overview" && method === "GET") {
-      const [leads, orders, drafts, sent, recent] = await Promise.all([
-        db.prepare("SELECT COUNT(*) AS n FROM leads").first(),
-        db.prepare("SELECT COUNT(*) AS n FROM orders WHERE is_archived=0").first(),
-        db.prepare("SELECT COUNT(*) AS n FROM emails WHERE send_status='Draft'").first(),
-        db.prepare("SELECT COUNT(*) AS n FROM emails WHERE send_status='Sent'").first(),
-        db.prepare("SELECT activity_id, activity_date, activity_type, message_summary, outcome FROM activity_log ORDER BY activity_date DESC LIMIT 8").all()
-      ]);
-      return json({ ok: true, stats: { leads: leads.n, orders: orders.n, drafts: drafts.n, sent: sent.n }, recent: recent.results || [] });
+      return json({ ok: true, ...(await getOverview(db)) });
     }
 
     if (route[0] === "leads" && route.length === 1 && method === "GET") {
