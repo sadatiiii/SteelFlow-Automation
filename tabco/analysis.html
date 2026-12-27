@@ -7,8 +7,10 @@
   <title>پرونده تحلیلی کسب‌وکار | TABCO</title>
   <meta name="description" content="پرونده تحلیلی فاز اول پروژه تابکو؛ مسئله مشتری، بلوغ ایده، ارزش پیشنهادی، فرایند دیجیتال و معماری MVP." />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="loader.css">
 </head>
 <body data-page="analysis">
+  <div class="page-loader" id="pageLoader" role="status" aria-label="در حال بارگذاری"><div class="page-loader-inner"><div class="page-loader-mark">TABCO<span>.</span></div><div class="page-loader-spinner" aria-hidden="true"></div><div class="page-loader-caption">در حال آماده‌سازی صفحه…</div></div></div>
   <header class="topbar glass">
     <a class="brand" href="index.html" aria-label="بازگشت به صفحه اصلی تابکو">
       <img src="assets/logo.jpeg" alt="لوگوی تابکو" class="logo" />
@@ -235,6 +237,7 @@
     <p>پرونده تحلیلی فاز اول · نسخه مستند پروژه</p>
     <span>© <span id="year"></span> TABCO</span>
   </footer>
+  <script src="loader.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
