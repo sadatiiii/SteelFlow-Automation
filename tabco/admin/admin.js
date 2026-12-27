@@ -14,7 +14,7 @@
   const payload = (form) => Object.fromEntries(new FormData(form).entries());
   const orderStatusLabel = (value) => ({ "Needs Details":"نیازمند تکمیل اطلاعات", "Quotation":"پیش‌فاکتور", "Confirmed":"تأییدشده", "Production":"در حال تولید", "Completed":"تکمیل‌شده", "Cancelled":"لغوشده" }[value] || value || "—");
   function showAuth() { $("authScreen").hidden=false; $("appContent").hidden=true; $("logoutBtn").hidden=true; $("adminUser").textContent="مدیر"; state.editingOrder=null; state.editingEmail=null; }
-  function showApp(user) { $("authScreen").hidden=true; $("appContent").hidden=false; $("logoutBtn").hidden=false; $("adminUser").textContent=user?.username||"مدیر"; activateTab(state.tab); loadOverview().catch(e=>toast(e.message,true)); }
+  function showApp(user, overview) { $("authScreen").hidden=true; $("appContent").hidden=false; $("logoutBtn").hidden=false; $("adminUser").textContent=user?.username||"مدیر"; activateTab(state.tab); if(overview) renderOverview(overview); else loadOverview().catch(e=>toast(e.message,true)); }
   function activateTab(tab) {
     state.tab=tab;
     document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
@@ -25,13 +25,16 @@
     if(tab==="emails") loadEmails().catch(e=>toast(e.message,true));
     if(tab==="activity") loadActivity().catch(e=>toast(e.message,true));
   }
-  async function loadOverview() {
-    const d=await api("overview");
+  function renderOverview(d) {
     $("statLeads").textContent=d.stats.leads;
     $("statOrders").textContent=d.stats.orders;
     $("statDrafts").textContent=d.stats.drafts;
     $("statSent").textContent=d.stats.sent;
     $("recentActivity").innerHTML=d.recent.length?d.recent.map(a=>activityHtml(a)).join(""):'<div class="empty-state">هنوز فعالیتی ثبت نشده است.</div>';
+  }
+  async function loadOverview() {
+    const d=await api("overview");
+    renderOverview(d);
   }
   function activityHtml(a) {
     return '<div class="activity-row"><span class="activity-date">'+date(a.activity_date)+'</span><div><b>'+esc(a.activity_type)+'</b><p>'+esc(a.message_summary||"—")+(a.outcome?" · "+esc(a.outcome):"")+'</p></div><span class="status-chip">'+esc(a.contact_channel||"ثبت سیستمی")+'</span></div>';
@@ -203,14 +206,15 @@
   $("emailForm").onsubmit=async e=>{e.preventDefault();const data=payload(e.currentTarget);try{if(state.editingEmail)await api("emails/"+encodeURIComponent(state.editingEmail),{method:"PATCH",body:JSON.stringify(data)});else await api("emails",{method:"POST",body:JSON.stringify(data)});toast("پیش‌نویس در D1 ذخیره شد.");$("emailEditor").hidden=true;await loadEmails();await loadOverview();}catch(err){toast(err.message,true);}};
   $("newActivityBtn").onclick=async()=>{await loadLeadOptions();$("activityFormPanel").hidden=!$("activityFormPanel").hidden;};
   $("activityForm").onsubmit=async e=>{e.preventDefault();try{await api("activity",{method:"POST",body:JSON.stringify(payload(e.currentTarget))});e.currentTarget.reset();$("activityFormPanel").hidden=true;toast("فعالیت ثبت شد.");await loadActivity();await loadOverview();}catch(err){toast(err.message,true);}};
-  $("loginForm").onsubmit=async e=>{e.preventDefault();$("authError").textContent="";try{const d=await api("login",{method:"POST",body:JSON.stringify(payload(e.currentTarget))});showApp(d.user);}catch(err){$("authError").textContent=err.message;}};
+  $("loginForm").onsubmit=async e=>{e.preventDefault();$("authError").textContent="";try{const d=await api("login",{method:"POST",body:JSON.stringify(payload(e.currentTarget))});showApp(d.user,d.overview);}catch(err){$("authError").textContent=err.message;}};
   $("setupForm").onsubmit=async e=>{e.preventDefault();$("authError").textContent="";try{await api("setup",{method:"POST",body:JSON.stringify(payload(e.currentTarget))});toast("حساب مدیر ساخته شد. حالا وارد شوید.");$("setupBox").hidden=true;$("loginForm").elements.username.value=e.currentTarget.elements.username.value;}catch(err){$("authError").textContent=err.message;}};
   $("logoutBtn").onclick=async()=>{try{await api("logout",{method:"POST"});}finally{showAuth();}};
   $("showSetup").onclick=()=>$("setupBox").hidden=!$("setupBox").hidden;
 
   async function init(){
-    try{const d=await api("session");showApp(d.user);}
+    try{const d=await api("session");showApp(d.user,d.overview);}
     catch(e){showAuth();if(e.message!=="HTTP 401") $("authError").textContent=e.message;}
+    finally{window.finishPageLoader?.();}
   }
   init();
 })();
