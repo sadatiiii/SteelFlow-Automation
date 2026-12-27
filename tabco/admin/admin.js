@@ -5,16 +5,16 @@
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   const date = (v) => { if (!v) return "—"; const d = new Date(v); return Number.isNaN(d.getTime()) ? esc(v) : d.toLocaleString("fa-IR",{dateStyle:"medium",timeStyle:"short"}); };
   const toast = (message, bad=false) => { const el=$("toast"); el.textContent=message; el.style.background=bad?"#3b2527":"#20342d"; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),3200); };
-  async function api(path, options={}) {
+  async function api(path, options={}, timeoutMs=30000) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
+    const timeout = setTimeout(() => controller.abort(), timeoutMs);
     try {
       const response = await fetch("/api/admin/"+path, { credentials:"same-origin", ...options, signal:controller.signal, headers:{ "Content-Type":"application/json", ...(options.headers||{}) } });
       const data = await response.json().catch(error=>{ if(controller.signal.aborted) throw error; return {}; });
       if (!response.ok) throw new Error(data.error || data.detail || ("HTTP "+response.status));
       return data;
     } catch (error) {
-      if (controller.signal.aborted) throw new Error("سرور در ۱۵ ثانیه پاسخ نداد. لطفاً اتصال و وضعیت API را بررسی کن.");
+      if (controller.signal.aborted) throw new Error("سرور در "+Math.round(timeoutMs/1000)+" ثانیه پاسخ نداد. لطفاً اتصال و وضعیت API را بررسی کن.");
       throw error;
     } finally {
       clearTimeout(timeout);
@@ -206,7 +206,7 @@
         current_body:$("emailForm").elements.email_body.value,
         conversation:state.emailChat
       };
-      const d=await api("emails/generate",{method:"POST",body:JSON.stringify(data)});
+      const d=await api("emails/generate",{method:"POST",body:JSON.stringify(data)},90000);
       state.editingEmail=d.email_id;
       $("emailForm").elements.email_subject.value=d.email_subject;
       $("emailForm").elements.email_body.value=d.email_body;
