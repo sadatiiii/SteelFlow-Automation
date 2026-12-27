@@ -6,10 +6,19 @@
   const date = (v) => { if (!v) return "—"; const d = new Date(v); return Number.isNaN(d.getTime()) ? esc(v) : d.toLocaleString("fa-IR",{dateStyle:"medium",timeStyle:"short"}); };
   const toast = (message, bad=false) => { const el=$("toast"); el.textContent=message; el.style.background=bad?"#3b2527":"#20342d"; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),3200); };
   async function api(path, options={}) {
-    const response = await fetch("/api/admin/"+path, { credentials:"same-origin", ...options, headers:{ "Content-Type":"application/json", ...(options.headers||{}) } });
-    const data = await response.json().catch(()=>({}));
-    if (!response.ok) throw new Error(data.error || data.detail || ("HTTP "+response.status));
-    return data;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch("/api/admin/"+path, { credentials:"same-origin", ...options, signal:controller.signal, headers:{ "Content-Type":"application/json", ...(options.headers||{}) } });
+      const data = await response.json().catch(()=>({}));
+      if (!response.ok) throw new Error(data.error || data.detail || ("HTTP "+response.status));
+      return data;
+    } catch (error) {
+      if (controller.signal.aborted) throw new Error("سرور در ۱۵ ثانیه پاسخ نداد. لطفاً اتصال و وضعیت API را بررسی کن.");
+      throw error;
+    } finally {
+      clearTimeout(timeout);
+    }
   }
   const payload = (form) => Object.fromEntries(new FormData(form).entries());
   const orderStatusLabel = (value) => ({ "Needs Details":"نیازمند تکمیل اطلاعات", "Quotation":"پیش‌فاکتور", "Confirmed":"تأییدشده", "Production":"در حال تولید", "Completed":"تکمیل‌شده", "Cancelled":"لغوشده" }[value] || value || "—");
