@@ -206,13 +206,13 @@
   $("emailForm").onsubmit=async e=>{e.preventDefault();const data=payload(e.currentTarget);try{if(state.editingEmail)await api("emails/"+encodeURIComponent(state.editingEmail),{method:"PATCH",body:JSON.stringify(data)});else await api("emails",{method:"POST",body:JSON.stringify(data)});toast("پیش‌نویس در D1 ذخیره شد.");$("emailEditor").hidden=true;await loadEmails();await loadOverview();}catch(err){toast(err.message,true);}};
   $("newActivityBtn").onclick=async()=>{await loadLeadOptions();$("activityFormPanel").hidden=!$("activityFormPanel").hidden;};
   $("activityForm").onsubmit=async e=>{e.preventDefault();try{await api("activity",{method:"POST",body:JSON.stringify(payload(e.currentTarget))});e.currentTarget.reset();$("activityFormPanel").hidden=true;toast("فعالیت ثبت شد.");await loadActivity();await loadOverview();}catch(err){toast(err.message,true);}};
-  $("loginForm").onsubmit=async e=>{e.preventDefault();$("authError").textContent="";try{const d=await api("login",{method:"POST",body:JSON.stringify(payload(e.currentTarget))});showApp(d.user,d.overview);}catch(err){$("authError").textContent=err.message;}};
+  $("loginForm").onsubmit=async e=>{e.preventDefault();$("authError").textContent="";try{const d=await api("login",{method:"POST",body:JSON.stringify(payload(e.currentTarget))});showApp(d.user);}catch(err){$("authError").textContent=err.message;}};
   $("setupForm").onsubmit=async e=>{e.preventDefault();$("authError").textContent="";try{await api("setup",{method:"POST",body:JSON.stringify(payload(e.currentTarget))});toast("حساب مدیر ساخته شد. حالا وارد شوید.");$("setupBox").hidden=true;$("loginForm").elements.username.value=e.currentTarget.elements.username.value;}catch(err){$("authError").textContent=err.message;}};
   $("logoutBtn").onclick=async()=>{try{await api("logout",{method:"POST"});}finally{showAuth();}};
   $("showSetup").onclick=()=>$("setupBox").hidden=!$("setupBox").hidden;
 
   async function init(){
-    try{const d=await api("session");showApp(d.user,d.overview);}
+    try{const d=await api("session");showApp(d.user);}
     catch(e){showAuth();if(e.message!=="HTTP 401") $("authError").textContent=e.message;}
     finally{window.finishPageLoader?.();}
   }
