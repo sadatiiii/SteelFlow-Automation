@@ -171,15 +171,13 @@ export async function onRequest({ request, env }) {
       await db.prepare("INSERT INTO admin_sessions (session_id_hash, user_id, expires_at) VALUES (?, ?, ?)")
         .bind(await digest(token), user.user_id, expires).run();
       await db.prepare("UPDATE admin_users SET last_login_at=? WHERE user_id=?").bind(new Date().toISOString(), user.user_id).run();
-      const overview = await getOverview(db);
-      return json({ ok: true, user: { username: user.username }, overview }, 200, { "Set-Cookie": setCookie(token, SESSION_DAYS * 86400) });
+      return json({ ok: true, user: { username: user.username } }, 200, { "Set-Cookie": setCookie(token, SESSION_DAYS * 86400) });
     }
 
     if (route[0] === "session" && method === "GET") {
       const admin = await requireAdmin(request, db);
       if (!admin) return json({ ok: false }, 401);
-      const overview = await getOverview(db);
-      return json({ ok: true, user: { username: admin.username }, overview });
+      return json({ ok: true, user: { username: admin.username } });
     }
     if (route[0] === "logout" && method === "POST") {
       const token = cookieValue(request, COOKIE);
