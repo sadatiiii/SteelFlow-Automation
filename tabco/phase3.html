@@ -40,8 +40,10 @@
     @media(max-width:850px){.p3-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p3-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.p3-heading{display:block}}
     @media(max-width:560px){.p3-wrap{padding-inline:15px}.p3-grid{grid-template-columns:1fr}.p3-flow{grid-template-columns:1fr}.p3-specs{grid-template-columns:repeat(3,minmax(0,1fr))}.p3-bubble.user{margin-right:4%}.p3-bubble.ai{margin-left:4%}}
   </style>
+  <link rel="stylesheet" href="loader.css">
 </head>
 <body data-page="analysis">
+  <div class="page-loader" id="pageLoader" role="status" aria-label="در حال بارگذاری"><div class="page-loader-inner"><div class="page-loader-mark">TABCO<span>.</span></div><div class="page-loader-spinner" aria-hidden="true"></div><div class="page-loader-caption">در حال آماده‌سازی صفحه…</div></div></div>
   <header class="topbar glass">
     <a class="brand" href="index.html" aria-label="بازگشت به صفحه اصلی تابکو">
       <img src="assets/logo.jpeg" alt="لوگوی تابکو" class="logo">
@@ -136,6 +138,7 @@
 
     <footer class="p3-footer">TABCO · فاز سوم · تجربه مشتری، کاتالوگ محصول و هوشمندسازی ارتباطات</footer>
   </main>
+  <script src="loader.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
