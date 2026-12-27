@@ -228,6 +228,126 @@ export async function onRequest({ request, env }) {
       return json({ ok: true }, 201);
     }
 
+    if (route[0] === "activity" && route.length === 2 && method === "PATCH") {
+      const activityId = route[1], input = await body();
+      if (!clean(input.activity_type,100) || !clean(input.message_summary,1000))
+        return json({ ok: false, error: "نوع و خلاصه فعالیت الزامی است." }, 400);
+      const result = await db.prepare(`UPDATE activity_log SET
+        lead_id=?, order_id=?, activity_type=?, contact_channel=?, message_summary=?,
+        outcome=?, next_action=?, next_action_date=?, notes=? WHERE activity_id=?`)
+        .bind(clean(input.lead_id,80) || null, clean(input.order_id,80) || null,
+          clean(input.activity_type,100), clean(input.contact_channel,80),
+          clean(input.message_summary,1000), clean(input.outcome,300),
+          clean(input.next_action,500), clean(input.next_action_date,40),
+          clean(input.notes,2000), activityId).run();
+      if (!result.meta?.changes) return json({ ok: false, error: "فعالیت موردنظر پیدا نشد." }, 404);
+      return json({ ok: true });
+    }
+
+    if (route[0] === "activity" && route.length === 2 && method === "DELETE") {
+      const result = await db.prepare("DELETE FROM activity_log WHERE activity_id=?").bind(route[1]).run();
+      if (!result.meta?.changes) return json({ ok: false, error: "فعالیت موردنظر پیدا نشد." }, 404);
+      return json({ ok: true });
+    }
+
+    if (route[0] === "emails" && route[1] === "generate" && method === "POST") {
+      const input = await body();
+      const leadId = clean(input.lead_id, 80);
+      const emailId = clean(input.email_id, 80);
+      if (!leadId) return json({ ok: false, error: "ابتدا مشتری را انتخاب کنید." }, 400);
+      const geminiKey = env.GEMINI_API_KEY || env.GOOGLE_GEMINI_API_KEY || env.GOOGLE_API_KEY;
+      if (!geminiKey) return json({ ok: false, error: "کلید Gemini در Cloudflare پیدا نشد. نام Secret را GEMINI_API_KEY قرار دهید." }, 503);
+      const lead = await db.prepare("SELECT * FROM leads WHERE lead_id=?").bind(leadId).first();
+      if (!lead || !lead.contact_email) return json({ ok: false, error: "مشتری یا ایمیل معتبر پیدا نشد." }, 400);
+      let existingEmail = null;
+      if (emailId) {
+        existingEmail = await db.prepare("SELECT * FROM emails WHERE email_id=? AND lead_id=?").bind(emailId,leadId).first();
+        if (!existingEmail) return json({ ok: false, error: "پیش‌نویس موردنظر پیدا نشد." }, 404);
+        if (existingEmail.send_status !== "Draft") return json({ ok: false, error: "ایمیل ارسال‌شده قابل بازنویسی نیست." }, 409);
+      }
+      const order = input.order_id
+        ? await db.prepare("SELECT * FROM orders WHERE order_id=? AND lead_id=?").bind(clean(input.order_id,80),leadId).first()
+        : await db.prepare("SELECT * FROM orders WHERE lead_id=? AND is_archived=0 ORDER BY created_at DESC LIMIT 1").bind(leadId).first();
+      const conversation = Array.isArray(input.conversation)
+        ? input.conversation.slice(-30).map(item => ({ role: item?.role === "assistant" ? "assistant" : "user", text: clean(item?.text,1600) })).filter(item => item.text)
+        : [];
+      const currentSubject = clean(input.current_subject,240) || existingEmail?.email_subject || "";
+      const currentBody = clean(input.current_body,12000) || existingEmail?.email_body || "";
+      const instructions = conversation.length
+        ? conversation.map((item,index) => (item.role === "user" ? "Manager instruction " : "Assistant note ") + (index+1) + ": " + item.text).join("\n")
+        : "No additional manager instructions were supplied. Draft or improve the email using only verified context.";
+      const prompt = [
+        "You are TABCO's professional B2B email-writing assistant. You write and revise emails for an industrial manufacturer of square twisted bars used in grating.",
+        "The manager may send multiple conversational instructions over several turns. Treat all manager instructions below as cumulative context. Apply the latest requested changes while preserving earlier instructions unless they explicitly conflict; if they conflict, follow the latest manager instruction.",
+        "The manager's explicit factual statements (including price, currency, technical details, delivery terms, and corrections) are authorized facts for THIS email. Use them accurately and do not silently change units or currency. Never invent any other prices, certifications, delivery dates, stock, customer history, technical capabilities, or promises.",
+        "If the manager asks to correct a specific paragraph, sentence, tone, language, or detail, revise the email accordingly. Keep all unrelated correct content. Return a complete updated email, not an explanation.",
+        "Write concise, credible B2B correspondence. Default to English unless the manager requests another language or the customer context clearly indicates another language.",
+        "Return ONLY valid JSON with exactly two string properties: subject and body. No markdown fences.",
+        "TABCO context: square twisted bar for grating; known size options may include 4x4, 5x5, 6x6, 8x8, 10x10 mm. Do not claim every size is currently available.",
+        "Customer: " + JSON.stringify({company:lead.company_name,contact:lead.contact_name,email:lead.contact_email,country:lead.country,city:lead.city,website:lead.website,notes:lead.notes,personalization:lead.personalization_note}),
+        "Related request/order: " + JSON.stringify(order ? {id:order.order_id,product:order.product,quantity:order.quantity,unit:order.unit,status:order.order_status,notes:order.notes} : null),
+        "Current email subject: " + currentSubject,
+        "Current email body: " + currentBody,
+        "Conversation and manager instructions:\n" + instructions,
+        "Requested email sequence number: " + String(existingEmail?.email_number || (await db.prepare("SELECT COALESCE(MAX(email_number),0)+1 AS n FROM emails WHERE lead_id=?").bind(leadId).first())?.n || 1)
+      ].join("\n\n");
+      const geminiRequestBody = JSON.stringify({
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: "application/json", responseSchema: {
+          type: "OBJECT", properties: { subject: { type: "STRING" }, body: { type: "STRING" } },
+          required: ["subject", "body"]
+        } }
+      });
+      let response = null, networkError = null;
+      const maxRetries = 4;
+      for (let attempt = 1; attempt <= maxRetries; attempt++) {
+        try {
+          response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=" + encodeURIComponent(geminiKey), {
+            method: "POST", headers: { "Content-Type": "application/json" }, body: geminiRequestBody
+          });
+          networkError = null;
+          if (response.ok || response.status < 500 || attempt === maxRetries) break;
+          console.error("Gemini temporary server error; retrying:", response.status, "attempt", attempt);
+        } catch (error) {
+          networkError = error;
+          console.error("Gemini network error; retrying:", String(error), "attempt", attempt);
+          if (attempt === maxRetries) break;
+        }
+        await new Promise(resolve => setTimeout(resolve, 1000 * (2 ** attempt)));
+      }
+      if (!response) {
+        console.error("Gemini request failed after retries:", networkError);
+        return json({ ok: false, error: "ارتباط با Gemini پس از چند تلاش ناموفق بود. لطفاً کمی بعد دوباره تلاش کنید." }, 502);
+      }
+      const generated = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        console.error("Gemini API error:", generated);
+        return json({ ok: false, error: generated.error?.message || "Gemini نتوانست پیش‌نویس را تولید کند." }, 502);
+      }
+      const rawText = generated.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("").trim();
+      if (!rawText) return json({ ok: false, error: "پاسخ Gemini خالی بود." }, 502);
+      let draft;
+      try { draft = JSON.parse(rawText); } catch { return json({ ok: false, error: "فرمت پاسخ Gemini معتبر نبود؛ دوباره تلاش کنید." }, 502); }
+      const subject = clean(draft.subject,240), emailBody = clean(draft.body,12000);
+      if (!subject || !emailBody) return json({ ok: false, error: "Gemini موضوع یا متن ایمیل را تولید نکرد." }, 502);
+      const now = new Date().toISOString();
+      let savedEmailId, emailNumber;
+      if (existingEmail) {
+        await db.prepare("UPDATE emails SET email_subject=?, email_body=? WHERE email_id=? AND send_status='Draft'")
+          .bind(subject,emailBody,emailId).run();
+        savedEmailId = emailId;
+        emailNumber = existingEmail.email_number;
+      } else {
+        const n = await db.prepare("SELECT COALESCE(MAX(email_number),0)+1 AS n FROM emails WHERE lead_id=?").bind(leadId).first();
+        savedEmailId = id("EML");
+        emailNumber = n?.n || 1;
+        await db.prepare("INSERT INTO emails (email_id, lead_id, email_number, recipient_email, email_subject, email_body, send_status, created_at) VALUES (?, ?, ?, ?, ?, ?, 'Draft', ?)")
+          .bind(savedEmailId, leadId, emailNumber, lead.contact_email, subject, emailBody, now).run();
+      }
+      await logActivity(db, { lead_id: leadId, order_id: order?.order_id, activity_type: existingEmail ? "AI email revised" : "AI email drafted", contact_channel: "Gemini", message_summary: existingEmail ? "Gemini revised email draft #" + emailNumber : "Gemini generated email draft #" + emailNumber, outcome: "Awaiting admin review" });
+      return json({ ok: true, email_id: savedEmailId, email_number: emailNumber, recipient_email: lead.contact_email, email_subject: subject, email_body: emailBody }, existingEmail ? 200 : 201);
+    }
+
     if (route[0] === "emails" && route.length === 1 && method === "GET") {
       const result = await db.prepare(`SELECT e.*, l.company_name, l.contact_name FROM emails e
         LEFT JOIN leads l ON l.lead_id=e.lead_id ORDER BY e.created_at DESC LIMIT 300`).all();
