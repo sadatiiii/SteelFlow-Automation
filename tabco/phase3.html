@@ -1,147 +1,170 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101714">
-  <title>فاز سوم | تجربه مشتری و هوشمندسازی ارتباطات | TABCO</title>
-  <meta name="description" content="گزارش اجرایی فاز سوم TABCO؛ کاتالوگ محصولات، مسیر مشتری، بهبود تجربه کاربری و دستیار هوشمند ایمیل.">
-  <link rel="stylesheet" href="styles.css">
-  <style>
-    .p3-wrap{max-width:1180px;margin:auto;padding:34px 22px 80px}
-    .p3-hero{position:relative;overflow:hidden;padding:clamp(26px,5vw,54px);border:1px solid var(--line,#ffffff20);border-radius:24px;background:linear-gradient(135deg,rgba(201,243,106,.12),rgba(255,255,255,.025));margin:28px 0 42px}
-    .p3-hero:after{content:"03";position:absolute;left:4%;bottom:-45px;font-size:clamp(9rem,22vw,18rem);font-weight:900;line-height:1;color:rgba(201,243,106,.055);pointer-events:none}
-    .p3-kicker{display:inline-flex;align-items:center;gap:8px;color:var(--accent,#c9f36a);font-size:.82rem;font-weight:800;letter-spacing:.08em}
-    .p3-hero h1{max-width:820px;font-size:clamp(2rem,5vw,3.8rem);line-height:1.45;margin:14px 0}
-    .p3-hero h1 span{color:var(--accent,#c9f36a)}
-    .p3-lead,.p3-muted{color:var(--muted,inherit);opacity:.82;line-height:2;max-width:850px}
-    .p3-section{margin:54px 0}
-    .p3-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}
-    .p3-heading h2{font-size:clamp(1.45rem,3vw,2rem);margin:7px 0}
-    .p3-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-    .p3-card{padding:22px;border:1px solid var(--line,#ffffff20);border-radius:18px;background:var(--surface,rgba(255,255,255,.035));line-height:2}
-    .p3-card h3{font-size:1.08rem;margin:8px 0}
-    .p3-number{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(201,243,106,.13);color:var(--accent,#c9f36a);font-weight:900}
-    .p3-label{font-size:.78rem;color:var(--accent,#c9f36a);font-weight:800}
-    .p3-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:step}
-    .p3-step{position:relative;padding:18px;border:1px solid var(--line,#ffffff22);border-radius:15px;background:var(--surface,rgba(255,255,255,.03));line-height:1.9}
-    .p3-step:before{counter-increment:step;content:"0" counter(step);display:block;color:var(--accent,#c9f36a);font-size:.8rem;font-weight:900;margin-bottom:8px}
-    .p3-specs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:18px 0}
-    .p3-spec{padding:15px 8px;text-align:center;border:1px solid var(--line,#ffffff20);border-radius:13px;background:var(--surface,rgba(255,255,255,.025))}
-    .p3-spec strong{display:block;font-size:1.25rem}
-    .p3-spec small{opacity:.7}
-    .p3-callout{padding:18px 20px;border-right:3px solid var(--accent,#c9f36a);border-radius:12px;background:rgba(201,243,106,.07);line-height:2;margin-top:16px}
-    .p3-chat{display:grid;gap:12px;max-width:780px}
-    .p3-bubble{padding:15px 18px;border:1px solid var(--line,#ffffff20);border-radius:16px;line-height:2;background:var(--surface,rgba(255,255,255,.035))}
-    .p3-bubble.user{margin-right:12%;border-color:rgba(201,243,106,.35)}
-    .p3-bubble.ai{margin-left:12%}
-    .p3-bubble small{display:block;color:var(--accent,#c9f36a);font-weight:800;margin-bottom:4px}
-    .p3-footer{padding-top:24px;margin-top:56px;border-top:1px solid var(--line,#ffffff20);opacity:.72;font-size:.9rem}
-    @media(max-width:850px){.p3-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p3-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.p3-heading{display:block}}
-    @media(max-width:560px){.p3-wrap{padding-inline:15px}.p3-grid{grid-template-columns:1fr}.p3-flow{grid-template-columns:1fr}.p3-specs{grid-template-columns:repeat(3,minmax(0,1fr))}.p3-bubble.user{margin-right:4%}.p3-bubble.ai{margin-left:4%}}
-  </style>
-  <link rel="stylesheet" href="loader.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101714">
+<title>فاز سوم | حضور دیجیتال، قیف و سناریوها | TABCO</title>
+<meta name="description" content="پرونده فاز سوم TABCO: نقشه حضور دیجیتال، پرسونا، قیف AIDA، بازاریابی درون‌گرا، اعتماد و حریم خصوصی، سناریوهای Given-When-Then و شبیه‌ساز قیف.">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="loader.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+<style>
+.p3{max-width:1180px;margin:auto;padding:30px 22px 80px}.p3-hero,.p3-card,.p3-panel{border:1px solid var(--line,#ffffff20);border-radius:18px;background:var(--surface,rgba(255,255,255,.035));padding:22px;line-height:2}.p3-hero{padding:clamp(25px,5vw,52px);margin:26px 0 38px;background:linear-gradient(135deg,rgba(201,243,106,.13),rgba(255,255,255,.025))}.p3-hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.45;margin:12px 0}.p3-hero h1 span,.p3-kicker,.p3-label{color:var(--accent,#c9f36a)}.p3-lead,.muted{opacity:.8;line-height:2}.p3-section{margin:48px 0;scroll-margin-top:90px}.p3-section h2{font-size:clamp(1.35rem,3vw,2rem);margin:5px 0 14px}.p3-label{font-size:.8rem;font-weight:900}.p3-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.p3-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.p3-card h3{margin:4px 0 8px;font-size:1.08rem}.p3-card p,.p3-panel p{margin:4px 0}.p3-tag{display:inline-block;color:var(--accent,#c9f36a);font-size:.8rem;font-weight:800}.p3-table{width:100%;border-collapse:collapse;line-height:1.9}.p3-table th,.p3-table td{padding:12px;border-bottom:1px solid var(--line,#ffffff20);text-align:right;vertical-align:top}.p3-table th{color:var(--accent,#c9f36a)}.p3-table-wrap{overflow:auto;border:1px solid var(--line,#ffffff20);border-radius:14px}.p3-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.p3-step{padding:16px;border:1px solid var(--line,#ffffff25);border-radius:14px;background:var(--surface,rgba(255,255,255,.03))}.p3-step b{display:block;color:var(--accent,#c9f36a);font-size:1.1rem}.p3-callout{padding:16px 18px;border-right:3px solid var(--accent,#c9f36a);background:rgba(201,243,106,.07);border-radius:12px;margin:14px 0;line-height:2}.p3-specs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.p3-specs span{padding:8px 13px;border:1px solid var(--line,#ffffff25);border-radius:10px}.p3-sim{display:grid;grid-template-columns:1fr 1fr;gap:18px}.p3-sim label{display:grid;gap:5px;margin:10px 0}.p3-sim input{width:100%;accent-color:var(--accent,#c9f36a)}.p3-result{font-size:1.4rem;font-weight:900;color:var(--accent,#c9f36a)}.p3-bar{height:9px;border-radius:20px;background:var(--line,#ffffff20);overflow:hidden}.p3-bar i{display:block;height:100%;background:var(--accent,#c9f36a);width:0}.p3-script{white-space:pre-wrap;line-height:2.1}.p3-footer{padding-top:22px;border-top:1px solid var(--line,#ffffff20);opacity:.7}.p3-nav{display:flex;gap:12px;flex-wrap:wrap}.p3-nav a{font-size:.9rem}.p3-copy{margin:12px 0}.p3-note{font-size:.88rem;opacity:.72}
+@media(max-width:850px){.p3-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p3-flow{grid-template-columns:repeat(2,1fr)}.p3-sim{grid-template-columns:1fr}}
+@media(max-width:560px){.p3{padding-inline:14px}.p3-grid,.p3-grid.two,.p3-flow{grid-template-columns:1fr}.p3-table{min-width:650px}}
+</style>
 </head>
 <body data-page="analysis">
-  <div class="page-loader" id="pageLoader" role="status" aria-label="در حال بارگذاری"><div class="page-loader-inner"><div class="page-loader-mark">TABCO<span>.</span></div><div class="page-loader-spinner" aria-hidden="true"></div><div class="page-loader-caption">در حال آماده‌سازی صفحه…</div></div></div>
-  <header class="topbar glass">
-    <a class="brand" href="index.html" aria-label="بازگشت به صفحه اصلی تابکو">
-      <img src="assets/logo.jpeg" alt="لوگوی تابکو" class="logo">
-      <div><strong>TABCO<span class="brand-dot">.</span></strong><p class="tagline">پرونده اجرایی فاز سوم</p></div>
-    </a>
-    <nav class="nav" aria-label="ناوبری">
-      <a href="index.html">صفحه اصلی و MVP</a>
-      <a href="analysis.html">فاز اول</a>
-      <a href="phase2.html">فاز دوم</a>
-      <a href="#catalog">کاتالوگ</a>
-      <a href="#journey">مسیر مشتری</a>
-      <a href="#assistant">دستیار هوشمند</a>
-      <button id="themeToggle" class="icon-btn" type="button" aria-label="تغییر تم" title="تغییر تم"><span id="themeIcon">☼</span></button>
-    </nav>
-  </header>
+<div class="page-loader" id="pageLoader" role="status" aria-label="در حال بارگذاری"><div class="page-loader-inner"><div class="page-loader-mark">TABCO<span>.</span></div><div class="page-loader-spinner" aria-hidden="true"></div><div class="page-loader-caption">در حال آماده‌سازی صفحه…</div></div></div>
+<header class="topbar glass">
+<a class="brand" href="index.html"><img src="assets/logo.jpeg" alt="لوگوی تابکو" class="logo"><div><strong>TABCO<span class="brand-dot">.</span></strong><p class="tagline">پرونده اجرایی فاز سوم</p></div></a>
+<div class="nav-wrap"><button id="navMenuToggle" class="nav-menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+<nav class="nav" id="mainNav"><div class="nav-tools"><button id="themeToggle" class="icon-btn" type="button" aria-label="تغییر تم"><span id="themeIcon">☼</span></button></div>
+<a href="index.html">صفحه اصلی</a><a href="analysis.html">فاز اول</a><a href="phase2.html">فاز دوم</a><a href="#presence">حضور دیجیتال</a><a href="#personas">پرسوناها</a><a href="#aida">قیف AIDA</a><a href="#scenarios">سناریوها</a><a href="#presentation">متن ارائه</a></nav></div>
+</header>
+<main class="p3">
+<section class="p3-hero"><span class="p3-kicker">PHASE 03 · DIGITAL PRESENCE, FUNNEL & SCENARIOS</span>
+<h1>از دیده‌شدن تا <span>تبدیل مخاطب به مشتری صنعتی</span></h1>
+<p class="p3-lead">فاز سوم TABCO بر طراحی حضور دیجیتال چندکاناله، شناخت مخاطب، هدایت او در قیف فروش و تبدیل این مسیر به سناریوهای قابل اجرا تمرکز دارد. در کنار مستندات بازاریابی، مسیرهای کلیدی وب‌سایت نیز با تأکید بر ثبت درخواست، ذخیره‌سازی پایدار، اعتبارسنجی و بازخورد روشن توسعه داده می‌شوند.</p>
+<div class="p3-nav"><a href="#presence">نقشه حضور</a><a href="#personas">پرسوناها</a><a href="#aida">AIDA</a><a href="#trust">اعتماد و حریم خصوصی</a><a href="#scenarios">سناریوهای GWT</a><a href="#simulator">شبیه‌ساز</a><a href="#presentation">ارائه ۵ دقیقه‌ای</a></div>
+</section>
 
-  <main class="p3-wrap">
-    <section class="p3-hero">
-      <span class="p3-kicker">PHASE 03 · CUSTOMER EXPERIENCE</span>
-      <h1>از یک فرم ساده تا <span>تجربه‌ای کامل‌تر برای مشتری صنعتی</span></h1>
-      <p class="p3-lead">در فاز سوم، تمرکز از زیرساخت و پنل مدیریت به سمت تجربه مشتری منتقل شد؛ در کنار آن، ابزارهای ارتباطی پنل مدیریت را هم هوشمندتر کردیم. هدف این بود که مشتری راحت‌تر محصول را بشناسد و مسیر مشخص‌تری برای شروع همکاری داشته باشد.</p>
-    </section>
+<section class="p3-section" id="presence"><span class="p3-label">01 · DIGITAL PRESENCE MAP</span><h2>نقشه جامع حضور دیجیتال چندکاناله</h2>
+<p class="muted">کانال‌ها نقش‌های متفاوتی دارند: بعضی برای کشف و آگاهی، بعضی برای ارزیابی و اعتمادسازی و وب‌سایت برای تبدیل علاقه به درخواست قابل پیگیری.</p>
+<div class="p3-table-wrap"><table class="p3-table"><thead><tr><th>کانال</th><th>مخاطب و هدف</th><th>نوع محتوا / اقدام</th><th>نقش در مسیر فروش</th></tr></thead><tbody>
+<tr><td>وب‌سایت TABCO</td><td>تولیدکنندگان گریتینگ و خریداران صنعتی</td><td>کاتالوگ، مشخصات، ویدئو، فرم استعلام</td><td>مرجع اطلاعات و تبدیل به درخواست</td></tr>
+<tr><td>جست‌وجوی گوگل</td><td>افرادی که فعالانه دنبال محصول یا تأمین‌کننده‌اند</td><td>صفحات محصول، عنوان و توضیحات دقیق، محتوای پاسخ‌گو</td><td>جذب تقاضای موجود</td></tr>
+<tr><td>شبکه‌های اجتماعی تصویری/حرفه‌ای</td><td>مدیران کارگاه، مسئولان خرید و فعالان صنعت</td><td>ویدئوی خط تولید، معرفی کاربرد و جزئیات محصول</td><td>آگاهی و یادآوری برند</td></tr>
+<tr><td>تماس و پیام‌رسان سازمانی</td><td>سرنخ‌های علاقه‌مند و مشتریان در حال مذاکره</td><td>پاسخ به پرسش، تکمیل مشخصات و هماهنگی</td><td>تبدیل سرنخ به مذاکره</td></tr>
+<tr><td>ایمیل</td><td>مشتریان بالقوه و مشتریان قبلیِ دارای رضایت ارتباط</td><td>پاسخ استعلام، پیگیری و معرفی اطلاعات مرتبط</td><td>پرورش و حفظ ارتباط</td></tr>
+<tr><td>معرفی و ارتباطات مستقیم صنعتی</td><td>شرکت‌ها و پیمانکاران همکار</td><td>معرفی رسمی، کاتالوگ و ارجاع به وب‌سایت</td><td>اعتماد و جذب سرنخ ارجاعی</td></tr>
+</tbody></table></div>
+<div class="p3-callout"><b>اصل یکپارچگی:</b> هر کانال باید مخاطب را به اطلاعات معتبر و یک مسیر روشن برای استعلام در وب‌سایت یا ارتباط مستقیم هدایت کند. ایجاد حساب یا فعالیت در هر شبکه اجتماعی، تا زمان راه‌اندازی واقعی، به‌عنوان کانال فعال ادعا نمی‌شود.</div>
+</section>
 
-    <section class="p3-section">
-      <div class="p3-heading"><div><span class="p3-label">THE OPPORTUNITY</span><h2>مسئله‌ای که سراغش رفتیم</h2></div></div>
-      <div class="p3-grid">
-        <article class="p3-card"><span class="p3-number">۱</span><h3>اطلاعات محصول پراکنده بود</h3><p class="p3-muted">مشتری برای شناخت محصول، ابعاد و جزئیات اولیه به یک مسیر روشن و یک‌جای قابل اتکا نیاز داشت.</p></article>
-        <article class="p3-card"><span class="p3-number">۲</span><h3>قدم بعدی مشخص نبود</h3><p class="p3-muted">نمایش یک فرم به‌تنهایی تجربه کاملی نمی‌ساخت؛ کاربر باید بداند بعد از بررسی محصول چطور درخواستش را ثبت کند.</p></article>
-        <article class="p3-card"><span class="p3-number">۳</span><h3>تهیه مکاتبات زمان‌بر بود</h3><p class="p3-muted">اصلاح چندباره پیش‌نویس ایمیل، به ابزاری نیاز داشت که دستورهای متوالی مدیر را در نظر بگیرد.</p></article>
-      </div>
-    </section>
+<section class="p3-section" id="personas"><span class="p3-label">02 · CUSTOMER PERSONAS</span><h2>دو پرسونای مستند مشتری</h2>
+<p class="muted">این پرسوناها مدل‌های کاری مبتنی بر دو گروه هدف پروژه‌اند؛ برای نسخه پژوهشی نهایی، جزئیات رفتاری باید با مصاحبه مشتریان واقعی اعتبارسنجی شود.</p>
+<div class="p3-grid two">
+<article class="p3-card"><span class="p3-tag">PERSONA 01 · خریدار تخصصی</span><h3>مدیر یا مسئول خرید کارخانه تولید گریتینگ</h3><p><b>هدف:</b> تأمین چارپهلوی مناسب با ابعاد و مقدار موردنیاز، کیفیت یکنواخت و زمان تحویل قابل برنامه‌ریزی.</p><p><b>نیاز اطلاعاتی:</b> سایزهای قابل تولید، مشخصات فنی، ظرفیت تولید، نحوه استعلام و امکان هماهنگی با فروش.</p><p><b>دغدغه‌ها:</b> ابهام در مشخصات، نوسان شرایط، اتلاف زمان در رفت‌وبرگشت‌های اولیه و پاسخ‌نگرفتن.</p><p><b>محرک اقدام:</b> کاتالوگ روشن، پاسخ فنی دقیق و مسیر استعلام سریع.</p><p><b>پیام مناسب:</b> «ابعاد و مقدار موردنیازتان را مشخص کنید؛ برای بررسی و اعلام شرایط با واحد فروش در ارتباط باشید.»</p></article>
+<article class="p3-card"><span class="p3-tag">PERSONA 02 · تصمیم‌گیر پروژه</span><h3>مدیر پروژه یا پیمانکار صنعتی</h3><p><b>هدف:</b> پیدا کردن تأمین‌کننده‌ای پاسخ‌گو برای نیاز پروژه و کاهش ریسک تأمین.</p><p><b>نیاز اطلاعاتی:</b> کاربرد محصول، گزینه‌های ابعادی، ظرفیت اعلام‌شده، روند سفارش و راه ارتباط با فروش.</p><p><b>دغدغه‌ها:</b> ناآشنایی با جزئیات فنی، نامشخص‌بودن قدم بعدی و تأخیر در دریافت پاسخ.</p><p><b>محرک اقدام:</b> توضیح ساده محصول، امکان درخواست راهنمایی و شفافیت در فرایند.</p><p><b>پیام مناسب:</b> «اگر سایز دقیق را نمی‌دانید، درخواست راهنمایی ثبت کنید تا نیاز پروژه بررسی شود.»</p></article>
+</div></section>
 
-    <section class="p3-section" id="catalog">
-      <div class="p3-heading"><div><span class="p3-label">01 · PRODUCT CATALOG</span><h2>کاتالوگ محصولات؛ نقطه شروع تجربه مشتری</h2></div></div>
-      <p class="p3-muted">به‌جای اینکه مشتری از همان ابتدا با یک فرم روبه‌رو شود، اول محصول را می‌شناسد، اطلاعات فنی موجود را می‌بیند و بعد برای استعلام یا همکاری اقدام می‌کند.</p>
-      <div class="p3-grid">
-        <article class="p3-card"><span class="p3-label">معرفی محصول</span><h3>محصول چیست؟</h3><p>معرفی چارپهلوی تابیده ویژه صنعت گریتینگ، توضیح کاربرد و ویدئوی معرفی محصول.</p></article>
-        <article class="p3-card"><span class="p3-label">مشخصات فنی</span><h3>چه اندازه‌هایی موجود است؟</h3><p>نمایش سایزهای قابل ارائه و اطلاعات وزنی‌ای که در حال حاضر برای محصول مشخص شده‌اند.</p></article>
-        <article class="p3-card"><span class="p3-label">شروع همکاری</span><h3>چطور درخواست بدهم؟</h3><p>توضیح مرحله‌های استعلام و هدایت مشتری به صفحه ثبت درخواست برای اعلام اندازه و مقدار موردنیاز.</p></article>
-      </div>
-      <div class="p3-specs" aria-label="سایزهای قابل ارائه">
-        <div class="p3-spec"><strong>۴×۴</strong><small>میلی‌متر</small></div>
-        <div class="p3-spec"><strong>۵×۵</strong><small>میلی‌متر</small></div>
-        <div class="p3-spec"><strong>۶×۶</strong><small>میلی‌متر</small></div>
-        <div class="p3-spec"><strong>۸×۸</strong><small>میلی‌متر</small></div>
-        <div class="p3-spec"><strong>۱۰×۱۰</strong><small>میلی‌متر</small></div>
-      </div>
-      <div class="p3-callout"><strong>اطلاعات وزنی اعلام‌شده:</strong> سایز ۵×۵ برابر با ۱۹۲ گرم بر مترمربع و سایز ۶×۶ برابر با ۲۵۶ گرم بر مترمربع. برای سایر ابعاد، اطلاعات هنگام استعلام اعلام می‌شود؛ قیمت تأییدنشده‌ای در سایت نمایش داده نمی‌شود.</div>
-    </section>
+<section class="p3-section" id="aida"><span class="p3-label">03 · AIDA & INBOUND MARKETING</span><h2>قیف فروش بر اساس مدل AIDA</h2>
+<div class="p3-flow">
+<div class="p3-step"><b>Attention · توجه</b><p>مخاطب از طریق جست‌وجو، ویدئوی محصول، معرفی یا ارتباط صنعتی با TABCO آشنا می‌شود.</p></div>
+<div class="p3-step"><b>Interest · علاقه</b><p>کاتالوگ، کاربرد محصول، سایزها و اطلاعات فنی موجود را بررسی می‌کند.</p></div>
+<div class="p3-step"><b>Desire · تمایل</b><p>با مشاهده ظرفیت تولید، مسیر همکاری و پاسخ‌گویی، TABCO را برای استعلام بررسی می‌کند.</p></div>
+<div class="p3-step"><b>Action · اقدام</b><p>فرم درخواست را تکمیل می‌کند یا برای استعلام و هماهنگی با فروش ارتباط می‌گیرد.</p></div>
+</div>
+<div class="p3-callout"><b>نمونه محتوای بازاریابی درون‌گرا:</b> مقاله/راهنمای «برای انتخاب چارپهلوی مناسب گریتینگ، چه اطلاعاتی را قبل از استعلام آماده کنیم؟» شامل معرفی کاربرد، فهرست ابعاد قابل ارائه، اطلاعات وزنی تأییدشده برای ۵×۵ و ۶×۶، پرسش‌های لازم درباره مقدار و نیاز پروژه و در پایان لینک ثبت درخواست. این محتوا ابتدا به پرسش واقعی مخاطب پاسخ می‌دهد و سپس او را به اقدام دعوت می‌کند.</div>
+</section>
 
-    <section class="p3-section" id="journey">
-      <div class="p3-heading"><div><span class="p3-label">02 · CUSTOMER JOURNEY</span><h2>مسیر مشتری را شفاف‌تر کردیم</h2></div></div>
-      <div class="p3-flow">
-        <div class="p3-step"><strong>آشنایی با محصول</strong><p class="p3-muted">معرفی و ویدئوی محصول را می‌بیند.</p></div>
-        <div class="p3-step"><strong>بررسی مشخصات</strong><p class="p3-muted">سایزها و اطلاعات فنی موجود را بررسی می‌کند.</p></div>
-        <div class="p3-step"><strong>آماده‌سازی درخواست</strong><p class="p3-muted">اندازه و مقدار موردنیازش را مشخص می‌کند.</p></div>
-        <div class="p3-step"><strong>ثبت درخواست همکاری</strong><p class="p3-muted">برای استعلام قیمت و شرایط با TABCO ارتباط می‌گیرد.</p></div>
-      </div>
-      <div class="p3-callout">ارزش این تغییر فقط اضافه‌شدن یک صفحه نیست؛ مشتری قبل از تماس، اطلاعات پایه را می‌بیند و با انتظار روشن‌تری وارد فرایند استعلام می‌شود.</div>
-    </section>
+<section class="p3-section" id="trust"><span class="p3-label">04 · TRUST, SECURITY & PRIVACY</span><h2>اعتماد، شفافیت و حریم خصوصی</h2>
+<div class="p3-grid">
+<article class="p3-card"><h3>شفافیت اطلاعات</h3><p>فقط مشخصات تأییدشده نمایش داده می‌شود. وزن اعلام‌شده ۵×۵ برابر ۱۹۲ و ۶×۶ برابر ۲۵۶ گرم بر مترمربع است. قیمت نهایی بدون بررسی سفارش اعلام نمی‌شود.</p></article>
+<article class="p3-card"><h3>کنترل انسانی</h3><p>پیش‌نویس ایمیل تولیدشده با هوش مصنوعی پیش از ارسال قابل بررسی و ویرایش است؛ ارسال تنها با تأیید صریح مدیر انجام می‌شود.</p></article>
+<article class="p3-card"><h3>حفاظت از اطلاعات</h3><p>اطلاعات تماس و درخواست برای پیگیری سفارش استفاده می‌شود. دسترسی مدیریتی محدود است و اطلاعات محرمانه اتصال در سمت سرور نگهداری می‌شود.</p></article>
+<article class="p3-card"><h3>ارتباط قابل پیگیری</h3><p>درخواست مشتری در سامانه ثبت می‌شود تا پیگیری آن از مسیر پنل مدیریت انجام شود؛ وضعیت‌های خطا و موفقیت باید روشن به کاربر نمایش داده شوند.</p></article>
+<article class="p3-card"><h3>حداقل‌گرایی داده</h3><p>فرم باید فقط اطلاعات لازم برای پاسخ‌گویی و بررسی سفارش را دریافت کند. دریافت اطلاعات حساس یا نامرتبط ضرورتی ندارد.</p></article>
+<article class="p3-card"><h3>ارتباط مسئولانه</h3><p>ارسال پیام تبلیغاتی باید با رعایت رضایت مخاطب و امکان عدم دریافت پیام انجام شود. اطلاعات مشتری نباید بدون مجوز در اختیار دیگران قرار گیرد.</p></article>
+</div></section>
 
-    <section class="p3-section">
-      <div class="p3-heading"><div><span class="p3-label">03 · USER EXPERIENCE</span><h2>تجربه استفاده را هم مرتب‌تر کردیم</h2></div></div>
-      <div class="p3-grid">
-        <article class="p3-card"><span class="p3-number">A</span><h3>ناوبری خلوت‌تر</h3><p>دسترسی‌ها در منوی جمع‌شونده قرار گرفتند تا فضای صفحه برای معرفی محصول حفظ شود.</p></article>
-        <article class="p3-card"><span class="p3-number">B</span><h3>انتخاب تم و زبان</h3><p>کنترل تم روشن/تاریک و تغییر زبان در نوار ناوبری در دسترس قرار گرفت.</p></article>
-        <article class="p3-card"><span class="p3-number">C</span><h3>چیدمان واکنش‌گرا</h3><p>اطلاعات کاتالوگ در ستون‌های مجزا مرتب شد و چیدمان برای صفحه‌های کوچک‌تر هم تطبیق داده شد.</p></article>
-      </div>
-    </section>
+<section class="p3-section" id="scenarios"><span class="p3-label">05 · FUNCTIONAL SCENARIOS</span><h2>شناسنامه سناریوهای مصوب با Given–When–Then</h2>
+<p class="muted">این شناسنامه‌ها معیار قابل آزمون رفتار سیستم‌اند. وضعیت «پیاده‌سازی‌شده در مسیر موجود» به معنی ادعای اجرای موفق آزمون خودکار نیست؛ نتیجه آزمون باید جداگانه ثبت شود.</p>
+<div class="p3-table-wrap"><table class="p3-table"><thead><tr><th>سناریو</th><th>Given · پیش‌شرط</th><th>When · رویداد</th><th>Then · نتیجه مورد انتظار</th></tr></thead><tbody>
+<tr><td>مشاهده کاتالوگ</td><td>کاربر وارد وب‌سایت شده است.</td><td>بخش کاتالوگ را باز می‌کند.</td><td>معرفی محصول، سایزها، اطلاعات فنی موجود و مسیر ثبت درخواست را می‌بیند.</td></tr>
+<tr><td>ثبت درخواست همکاری</td><td>کاربر صفحه فرم درخواست را باز کرده است.</td><td>اطلاعات لازم را وارد و فرم را ارسال می‌کند.</td><td>ورودی‌ها اعتبارسنجی می‌شوند؛ در صورت معتبر بودن درخواست در پایگاه داده ثبت و پیام نتیجه نمایش داده می‌شود.</td></tr>
+<tr><td>ورودی نامعتبر</td><td>فرم درخواست باز است.</td><td>کاربر فیلد ضروری را خالی یا مقدار نامعتبر وارد می‌کند.</td><td>ارسال متوقف می‌شود، فیلد مسئله‌دار مشخص و پیام قابل فهم نمایش داده می‌شود.</td></tr>
+<tr><td>خطای ارتباط/ذخیره‌سازی</td><td>فرم تکمیل شده اما سرویس در دسترس نیست.</td><td>کاربر ارسال را انجام می‌دهد.</td><td>حالت بارگذاری نمایش داده می‌شود؛ پس از خطا پیام مناسب داده می‌شود و درخواست به‌اشتباه موفق اعلام نمی‌شود.</td></tr>
+<tr><td>مدیریت پیش‌نویس ایمیل</td><td>مدیر مجاز وارد پنل شده و پیش‌نویس موجود است.</td><td>درخواست اصلاح متن را می‌دهد.</td><td>نسخه پیشنهادی برای بازبینی نمایش داده می‌شود؛ ارسال بدون تأیید صریح انجام نمی‌شود.</td></tr>
+</tbody></table></div>
+<div class="p3-callout"><b>معیار پذیرش آزمون:</b> مسیر موفق، ورودی نامعتبر، خطای شبکه/سرور، نمایش Loading، جلوگیری از ارسال تکراری و ماندگاری رکورد پس از بارگذاری مجدد باید جداگانه بررسی و نتیجه هر آزمون ثبت شود. داده‌های عملیاتی موجود نباید برای آزمایش حذف یا بازنشانی شوند.</div>
+</section>
 
-    <section class="p3-section" id="assistant">
-      <div class="p3-heading"><div><span class="p3-label">04 · AI EMAIL ASSISTANT</span><h2>دستیار هوشمند برای اصلاح مکاتبات</h2></div></div>
-      <p class="p3-muted">در سمت مدیریت، قابلیت تولید و اصلاح پیش‌نویس ایمیل را به شکل گفت‌وگومحور توسعه دادیم. مدیر می‌تواند به‌جای شروع دوباره، تغییرات را مرحله‌به‌مرحله اعلام کند.</p>
-      <div class="p3-chat" aria-label="نمونه گفت‌وگو با دستیار ایمیل">
-        <div class="p3-bubble user"><small>پیام مدیر</small>قیمت هر کیلو را در متن اضافه کن و پاراگراف دوم را کوتاه‌تر کن.</div>
-        <div class="p3-bubble ai"><small>دستیار هوشمند</small>پیش‌نویس را با درنظرگرفتن دستور جدید و متن فعلی اصلاح می‌کند.</div>
-        <div class="p3-bubble user"><small>پیام بعدی مدیر</small>لحن متن را کمی صمیمی‌تر کن.</div>
-        <div class="p3-bubble ai"><small>نتیجه</small>نسخه اصلاح‌شده برای بررسی و ویرایش نهایی در اختیار مدیر قرار می‌گیرد.</div>
-      </div>
-      <div class="p3-callout"><strong>کنترل نهایی با انسان است:</strong> متن تولیدشده قابل ویرایش است و ارسال ایمیل فقط پس از بازبینی و تأیید صریح مدیر انجام می‌شود.</div>
-    </section>
+<section class="p3-section" id="implementation"><span class="p3-label">06 · IMPLEMENTATION & QUALITY</span><h2>پیاده‌سازی و کیفیت تجربه</h2>
+<div class="p3-grid">
+<article class="p3-card"><h3>ذخیره‌سازی پایدار</h3><p>درخواست‌های تجاری در معماری فعلی با Cloudflare Pages Functions و پایگاه داده D1 ثبت می‌شوند؛ LocalStorage برای داده‌های اصلی سفارش جایگزین پایگاه داده نیست.</p></article>
+<article class="p3-card"><h3>اعتبارسنجی فرم</h3><p>اعتبارسنجی سمت کاربر برای راهنمایی سریع و اعتبارسنجی سمت سرور برای جلوگیری از ثبت داده نامعتبر در نظر گرفته می‌شود.</p></article>
+<article class="p3-card"><h3>وضعیت‌های رابط</h3><p>کاربر باید حالت ارسال، موفقیت و خطا را واضح ببیند و هنگام ارسال از ثبت ناخواسته چندباره جلوگیری شود.</p></article>
+<article class="p3-card"><h3>آزمون‌پذیری</h3><p>هر سناریوی Given-When-Then باید ورودی، اقدام، نتیجه مورد انتظار و نتیجه اجرای آزمون مستند داشته باشد.</p></article>
+<article class="p3-card"><h3>کاتالوگ و مسیر مشتری</h3><p>معرفی محصول، ویدئو، مشخصات تأییدشده و CTA ثبت درخواست در مسیر مشتری قرار گرفته‌اند.</p></article>
+<article class="p3-card"><h3>دستیار ایمیل</h3><p>اصلاح چندمرحله‌ای پیش‌نویس در پنل مدیریت با بازبینی انسانی و تأیید صریح پیش از ارسال طراحی شده است.</p></article>
+</div></section>
 
-    <section class="p3-section">
-      <div class="p3-heading"><div><span class="p3-label">OUTCOME</span><h2>خروجی فاز سوم</h2></div></div>
-      <div class="p3-grid">
-        <article class="p3-card"><h3>برای مشتری</h3><p>شناخت بهتر محصول، دسترسی منظم‌تر به اطلاعات و مسیر روشن‌تر برای ثبت درخواست.</p></article>
-        <article class="p3-card"><h3>برای تیم فروش</h3><p>شروع ارتباط با اطلاعات اولیه شفاف‌تر و امکان آماده‌سازی مکاتبات متناسب با هر مخاطب.</p></article>
-        <article class="p3-card"><h3>برای توسعه محصول</h3><p>پایه‌ای برای تکمیل فرایند استعلام، مذاکره و تعامل هوشمندتر با مشتری در فاز بعدی.</p></article>
-      </div>
-      <div class="p3-callout"><strong>جمع‌بندی:</strong> TABCO در این فاز از یک تجربه محدود به ثبت درخواست، به بستری کامل‌تر برای معرفی محصول، هدایت مشتری و پشتیبانی از ارتباطات فروش نزدیک‌تر شد.</div>
-    </section>
+<section class="p3-section" id="simulator"><span class="p3-label">BONUS 01 · INTERACTIVE FUNNEL</span><h2>شبیه‌ساز تعاملی قیف بازاریابی و تراکنش</h2>
+<p class="muted">اعداد زیر فرضی‌اند و فقط برای نمایش منطق قیف استفاده می‌شوند؛ آمار واقعی عملکرد TABCO نیستند.</p>
+<div class="p3-panel p3-sim">
+<div><label>تعداد افراد آگاه‌شده: <b id="reachVal">1000</b><input id="reach" type="range" min="100" max="10000" step="100" value="1000"></label>
+<label>درصد ورود به مرحله علاقه: <b id="interestVal">40%</b><input id="interest" type="range" min="1" max="100" value="40"></label>
+<label>درصد تبدیل علاقه به تمایل: <b id="desireVal">50%</b><input id="desire" type="range" min="1" max="100" value="50"></label>
+<label>درصد تبدیل تمایل به درخواست: <b id="actionVal">30%</b><input id="action" type="range" min="1" max="100" value="30"></label></div>
+<div><div class="p3-tag">خروجی سناریوی فرضی</div><p>آگاهی <b id="reachOut">1,000</b></p><div class="p3-bar"><i id="barReach"></i></div><p>علاقه <b id="interestOut">400</b></p><div class="p3-bar"><i id="barInterest"></i></div><p>تمایل <b id="desireOut">200</b></p><div class="p3-bar"><i id="barDesire"></i></div><p>درخواست/اقدام <b id="actionOut">60</b></p><div class="p3-bar"><i id="barAction"></i></div><p class="p3-result" id="conversion">نرخ تبدیل نهایی: ۶٪</p><p class="p3-note">این شبیه‌ساز تعداد درخواست‌های احتمالی را مدل می‌کند و سفارش قطعی یا درآمد را پیش‌بینی نمی‌کند.</p></div>
+</div></section>
 
-    <footer class="p3-footer">TABCO · فاز سوم · تجربه مشتری، کاتالوگ محصول و هوشمندسازی ارتباطات</footer>
-  </main>
-  <script src="loader.js"></script>
-  <script src="script.js"></script>
-</body>
-</html>
+<section class="p3-section" id="seo"><span class="p3-label">BONUS 02 · SEO & LANDING PAGES</span><h2>سند راهبرد سئو و ساختار صفحات فرود</h2>
+<div class="p3-grid two">
+<article class="p3-card"><h3>راهبرد سئو</h3><ul><li>تمرکز بر عبارت‌های مرتبط با چارپهلوی گریتینگ، تولید چارپهلوی تابیده و استعلام محصول.</li><li>عنوان و توضیح منحصربه‌فرد برای صفحه اصلی، کاتالوگ، محصول و درخواست همکاری.</li><li>متن کاربردی و پاسخ‌گو به پرسش خریدار، به‌جای تکرار مصنوعی کلمات کلیدی.</li><li>تصاویر فشرده با متن جایگزین توصیفی، لینک‌دهی داخلی و نشانی‌های خوانا.</li><li>بررسی ایندکس‌شدن، موبایل‌پسندی، سرعت و خطاهای فنی در ابزارهای وبمستر.</li></ul></article>
+<article class="p3-card"><h3>ساختار پیشنهادی لندینگ</h3><ol><li>تیتر روشن: محصول چیست و برای چه صنعتی است؟</li><li>ویدئو یا تصویر واقعی محصول و کاربرد آن.</li><li>مشخصات و سایزهای قابل ارائه با تفکیک اطلاعات تأییدشده.</li><li>مزیت‌ها و ظرفیت تولید بدون ادعای اثبات‌نشده.</li><li>مراحل استعلام و پاسخ به پرسش‌های متداول.</li><li>فرم کوتاه و CTA مشخص برای ثبت درخواست.</li><li>اطلاعات تماس، حریم خصوصی و توضیح روند پیگیری.</li></ol></article>
+</div></section>
+
+<section class="p3-section" id="policies"><span class="p3-label">BONUS 03 · QUALITY & CUSTOMER POLICIES</span><h2>چارچوب سیاست‌های کیفیت، انصراف و عودت وجه</h2>
+<div class="p3-callout">این بخش چارچوب پیشنهادی برای تصویب توسط مدیریت TABCO است؛ شرایط حقوقی، مالی و اجرایی نهایی باید با سیاست واقعی فروشنده تطبیق داده شود و تا قبل از تأیید، به‌عنوان تعهد قطعی منتشر نشود.</div>
+<div class="p3-grid">
+<article class="p3-card"><h3>تضمین کیفیت</h3><p>مشخصات فنی، مقدار، بسته‌بندی و معیار پذیرش باید پیش از سفارش در پیش‌فاکتور یا توافق مکتوب ثبت شوند. مغایرت احتمالی با مستندات سفارش بررسی و نتیجه به مشتری اعلام شود.</p></article>
+<article class="p3-card"><h3>انصراف از سفارش</h3><p>درخواست انصراف باید از مسیر ارتباط رسمی ثبت شود. امکان و هزینه انصراف به مرحله آماده‌سازی یا تولید سفارشی و توافق ثبت‌شده وابسته است.</p></article>
+<article class="p3-card"><h3>عودت و بازپرداخت</h3><p>در صورت تأیید مغایرت یا توافق بر عودت، روش تحویل کالا، بررسی، هزینه‌های مرتبط و زمان‌بندی بازپرداخت به‌صورت مکتوب به مشتری اعلام شود.</p></article>
+</div></section>
+
+<section class="p3-section" id="presentation"><span class="p3-label">PRESENTATION SCRIPT · APPROX. 5 MINUTES</span><h2>متن ارائه فاز سوم</h2>
+<p class="muted">متن زیر برای گفتن در ارائه و حرکت مرحله‌به‌مرحله روی همین صفحه نوشته شده است؛ لحن آن معرفی یک راهکار واقعی به مخاطب کسب‌وکار است، نه خواندن فهرست تکالیف.</p>
+<div class="p3-panel"><div class="p3-script" id="scriptText">در فاز سوم پروژه TABCO، سؤال اصلی ما این بود: چطور کسی که هنوز مشتری ما نیست، با کسب‌وکار آشنا شود، به اطلاعات محصول اعتماد کند و در نهایت به یک درخواست واقعی برسد؟
+
+برای پاسخ به این سؤال، فقط اضافه‌کردن چند قابلیت به سایت کافی نبود. باید مسیر ارتباط با مشتری را از اولین نقطه آشنایی تا ثبت درخواست طراحی می‌کردیم.
+
+اول از نقشه حضور دیجیتال شروع کردیم. وب‌سایت، مرجع اصلی معرفی محصول و ثبت درخواست است. جست‌وجوی گوگل می‌تواند مخاطبی را جذب کند که از قبل به دنبال محصول است. شبکه‌های اجتماعی و محتوای تصویری برای نشان‌دادن محصول و فرایند تولید به کار می‌آیند؛ تماس، پیام‌رسان و ایمیل هم مسیر پاسخ‌گویی، پیگیری و مذاکره را کامل می‌کنند. نکته مهم این است که همه این کانال‌ها باید به یک تجربه منسجم و اطلاعات معتبر ختم شوند.
+
+بعد مخاطبان را در دو گروه اصلی تعریف کردیم. گروه اول، مدیر یا مسئول خرید کارخانه تولید گریتینگ است. برای او سایز، مشخصات فنی، مقدار قابل تأمین و پاسخ‌گویی دقیق اهمیت دارد. گروه دوم، مدیر پروژه یا پیمانکار صنعتی است که ممکن است جزئیات فنی را نداند و بیشتر به دنبال شناخت کاربرد محصول، اطمینان از تأمین‌کننده و راه ساده‌ای برای دریافت راهنمایی باشد. بنابراین پیام و محتوای ما باید متناسب با نیاز هر دو گروه باشد.
+
+برای هدایت این مخاطبان از مدل AIDA استفاده کردیم. در مرحله توجه، مخاطب از طریق جست‌وجو یا محتوای معرفی با TABCO آشنا می‌شود. در مرحله علاقه، کاتالوگ، ویدئو و مشخصات محصول را می‌بیند. در مرحله تمایل، اطلاعات مربوط به ظرفیت و روند همکاری را بررسی می‌کند و در مرحله اقدام، درخواست استعلام ثبت می‌کند. نمونه بازاریابی درون‌گرای ما یک راهنمای انتخاب چارپهلوی مناسب گریتینگ است؛ محتوایی که اول به سؤال خریدار جواب می‌دهد و بعد او را به ثبت درخواست هدایت می‌کند.
+
+بخش بعدی اعتماد و شفافیت است. اطلاعاتی که در سایت نمایش می‌دهیم باید قابل اتکا باشند؛ برای همین قیمت تأییدنشده یا مشخصات نامعلوم را به‌عنوان واقعیت نمایش نمی‌دهیم. اطلاعات تماس فقط برای پیگیری درخواست استفاده می‌شود و دسترسی مدیریتی محدود است. در دستیار ایمیل هوشمند هم تصمیم نهایی با انسان است؛ هوش مصنوعی پیش‌نویس را آماده یا اصلاح می‌کند، اما ارسال بدون بررسی و تأیید مدیر انجام نمی‌شود.
+
+حالا این مسیر را به سناریوهای قابل آزمون تبدیل کردیم. برای مثال، وقتی کاربر کاتالوگ را باز می‌کند باید مشخصات و مسیر سفارش را ببیند. وقتی فرم را ارسال می‌کند، داده‌ها باید اعتبارسنجی و در پایگاه داده ثبت شوند. اگر ورودی نامعتبر باشد یا ارتباط با سرور قطع شود، سیستم باید پیام درست نشان دهد و نباید به اشتباه موفقیت را اعلام کند. این رفتارها را با الگوی Given، When و Then مستند کرده‌ایم تا معیار پیاده‌سازی و تست مشخص باشد.
+
+در بخش فنی، درخواست‌های تجاری در پایگاه داده پایدار ذخیره می‌شوند و برای فرم‌ها، وضعیت بارگذاری، موفقیت و خطا و اعتبارسنجی در نظر گرفته شده است. همچنین یک شبیه‌ساز تعاملی اضافه کرده‌ایم تا ببینیم با تغییر نرخ عبور مخاطب از مراحل AIDA، تعداد درخواست‌های احتمالی چطور تغییر می‌کند. اعداد این شبیه‌ساز فرضی‌اند و برای تحلیل سناریو هستند، نه آمار واقعی فروش.
+
+در کنار این موارد، راهبرد اولیه سئو و ساختار صفحات فرود را مشخص کرده‌ایم و چارچوب سیاست‌های کیفیت، انصراف و عودت را هم برای تأیید کسب‌وکار مستند کرده‌ایم.
+
+در مجموع، هدف فاز سوم این است که TABCO فقط یک وب‌سایت معرفی محصول نباشد؛ بلکه مسیر منسجمی برای جذب مخاطب، اعتمادسازی، پاسخ‌گویی و تبدیل علاقه به درخواست قابل پیگیری فراهم کند.</div>
+<button class="btn secondary p3-copy" id="copyScript" type="button">کپی متن ارائه</button><span class="p3-note" id="copyStatus" aria-live="polite"></span></div>
+</section>
+<footer class="p3-footer">TABCO · فاز سوم · حضور دیجیتال، قیف بازاریابی، اعتماد و سناریوهای کارکردی</footer>
+</main>
+<script src="loader.js"></script><script src="script.js"></script>
+<script>
+(function(){
+const ids=['reach','interest','desire','action'];
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function update(){
+const reach=Number(document.getElementById('reach').value);
+const interest=Number(document.getElementById('interest').value);
+const desire=Number(document.getElementById('desire').value);
+const action=Number(document.getElementById('action').value);
+const a=reach*interest/100,b=a*desire/100,c=b*action/100;
+document.getElementById('reachVal').textContent=fmt(reach);
+document.getElementById('interestVal').textContent=interest+'%';
+document.getElementById('desireVal').textContent=desire+'%';
+document.getElementById('actionVal').textContent=action+'%';
+[['reachOut',reach],['interestOut',a],['desireOut',b],['actionOut',c]].forEach(([id,v])=>document.getElementById(id).textContent=fmt(v));
+[['barReach',reach/reach],['barInterest',a/reach],['barDesire',b/reach],['barAction',c/reach]].forEach(([id,v])=>document.getElementById(id).style.width=(v*100)+'%');
+document.getElementById('conversion').textContent='نرخ تبدیل نهایی: '+(interest*desire*action/10000).toFixed(2)+'٪';
+}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',update));update();
+document.getElementById('copyScript').addEventListener('click',async()=>{
+const status=document.getElementById('copyStatus');
+try{await navigator.clipboard.writeText(document.getElementById('scriptText').innerText);status.textContent='متن کپی شد.'}
+catch(e){status.textContent='کپی خودکار در این مرورگر در دسترس نیست؛ متن را انتخاب و کپی کنید.'}
+});
+})();
+</script>
+</body></html>
