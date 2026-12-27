@@ -10,7 +10,7 @@
     const timeout = setTimeout(() => controller.abort(), 15000);
     try {
       const response = await fetch("/api/admin/"+path, { credentials:"same-origin", ...options, signal:controller.signal, headers:{ "Content-Type":"application/json", ...(options.headers||{}) } });
-      const data = await response.json().catch(()=>({}));
+      const data = await response.json().catch(error=>{ if(controller.signal.aborted) throw error; return {}; });
       if (!response.ok) throw new Error(data.error || data.detail || ("HTTP "+response.status));
       return data;
     } catch (error) {
