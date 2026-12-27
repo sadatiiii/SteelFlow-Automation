@@ -1,6 +1,6 @@
 (() => {
   const $ = (id) => document.getElementById(id);
-  const state = { tab: document.body.dataset.defaultTab || "overview", leads: [], orders: [], emails: [], editingOrder: null, editingEmail: null, emailChat: [] };
+  const state = { tab: document.body.dataset.defaultTab || "overview", leads: [], orders: [], emails: [], activities: [], editingOrder: null, editingEmail: null, editingActivity: null, emailChat: [] };
   const titles = { overview:"نمای کلی", leads:"مشتری‌ها و سرنخ‌ها", orders:"مدیریت سفارش‌ها", emails:"مرکز ایمیل‌ها", activity:"تاریخچه فعالیت‌ها" };
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   const date = (v) => { if (!v) return "—"; const d = new Date(v); return Number.isNaN(d.getTime()) ? esc(v) : d.toLocaleString("fa-IR",{dateStyle:"medium",timeStyle:"short"}); };
@@ -45,8 +45,8 @@
     const d=await api("overview");
     renderOverview(d);
   }
-  function activityHtml(a) {
-    return '<div class="activity-row"><span class="activity-date">'+date(a.activity_date)+'</span><div><b>'+esc(a.activity_type)+'</b><p>'+esc(a.message_summary||"—")+(a.outcome?" · "+esc(a.outcome):"")+'</p></div><span class="status-chip">'+esc(a.contact_channel||"ثبت سیستمی")+'</span></div>';
+  function activityHtml(a, actions=false) {
+    return '<div class="activity-row"><span class="activity-date">'+date(a.activity_date)+'</span><div><b>'+esc(a.activity_type)+'</b><p>'+esc(a.message_summary||"—")+(a.outcome?" · "+esc(a.outcome):"")+'</p></div><span class="status-chip">'+esc(a.contact_channel||"ثبت سیستمی")+'</span>'+(actions?'<div class="activity-actions"><button class="table-action" data-edit-activity="'+esc(a.activity_id)+'">ویرایش</button><button class="table-action danger" data-delete-activity="'+esc(a.activity_id)+'">حذف</button></div>':'')+'</div>';
   }
   async function loadLeads() {
     const q=encodeURIComponent($("leadSearch").value.trim());
@@ -135,7 +135,28 @@
   }
   async function loadActivity(){
     const d=await api("activity");
-    $("allActivity").innerHTML=(d.activities||[]).map(activityHtml).join("")||'<div class="empty-state">فعالیتی ثبت نشده است.</div>';
+    state.activities=d.activities||[];
+    $("allActivity").innerHTML=state.activities.map(a=>activityHtml(a,true)).join("")||'<div class="empty-state">فعالیتی ثبت نشده است.</div>';
+    $("allActivity").querySelectorAll("[data-edit-activity]").forEach(b=>b.onclick=()=>openActivityEditor(state.activities.find(a=>a.activity_id===b.dataset.editActivity)));
+    $("allActivity").querySelectorAll("[data-delete-activity]").forEach(b=>b.onclick=()=>deleteActivity(b.dataset.deleteActivity));
+  }
+  async function openActivityEditor(activity=null){
+    await loadLeadOptions();
+    const form=$("activityForm");
+    form.reset();
+    state.editingActivity=activity?.activity_id||null;
+    if(activity){
+      for(const key of ["lead_id","order_id","activity_type","contact_channel","message_summary","outcome","next_action","next_action_date","notes"])
+        if(form.elements[key]) form.elements[key].value=activity[key]??"";
+    }
+    form.querySelector('[type="submit"]').textContent=activity?"ذخیره تغییرات":"ثبت در تاریخچه";
+    $("activityFormPanel").hidden=false;
+    $("activityFormPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  async function deleteActivity(id){
+    if(!confirm("این رکورد از تاریخچه فعالیت‌ها حذف شود؟ این کار قابل بازگشت نیست."))return;
+    try{await api("activity/"+encodeURIComponent(id),{method:"DELETE"});toast("رکورد تاریخچه حذف شد.");await loadActivity();await loadOverview();}
+    catch(e){toast(e.message,true);}
   }
   async function loadLeadOptions(){if(!state.leads.length){const d=await api("leads");state.leads=d.leads||[];}fillLeadSelects();}
   document.querySelectorAll(".side-link").forEach(b=>b.onclick=()=>activateTab(b.dataset.tab));
@@ -213,11 +234,12 @@
   $("closeEmailEditor").onclick=$("cancelEmail").onclick=()=>{$("emailEditor").hidden=true;};
   $("emailLead").onchange=()=>{const l=state.leads.find(x=>x.lead_id===$("emailLead").value);$("emailRecipient").value=l?.contact_email||"";};
   $("emailForm").onsubmit=async e=>{e.preventDefault();const data=payload(e.currentTarget);try{if(state.editingEmail)await api("emails/"+encodeURIComponent(state.editingEmail),{method:"PATCH",body:JSON.stringify(data)});else await api("emails",{method:"POST",body:JSON.stringify(data)});toast("پیش‌نویس در D1 ذخیره شد.");$("emailEditor").hidden=true;await loadEmails();await loadOverview();}catch(err){toast(err.message,true);}};
-  $("newActivityBtn").onclick=async()=>{await loadLeadOptions();$("activityFormPanel").hidden=!$("activityFormPanel").hidden;};
-  $("activityForm").onsubmit=async e=>{e.preventDefault();try{await api("activity",{method:"POST",body:JSON.stringify(payload(e.currentTarget))});e.currentTarget.reset();$("activityFormPanel").hidden=true;toast("فعالیت ثبت شد.");await loadActivity();await loadOverview();}catch(err){toast(err.message,true);}};
+  $("newActivityBtn").onclick=()=>openActivityEditor();
+  $("cancelActivityEdit").onclick=()=>{$("activityForm").reset();state.editingActivity=null;$("activityFormPanel").hidden=true;$("activityForm").querySelector('[type="submit"]').textContent="ثبت در تاریخچه";};
+  $("activityForm").onsubmit=async e=>{e.preventDefault();try{const path=state.editingActivity?"activity/"+encodeURIComponent(state.editingActivity):"activity";await api(path,{method:state.editingActivity?"PATCH":"POST",body:JSON.stringify(payload(e.currentTarget))});e.currentTarget.reset();state.editingActivity=null;$("activityFormPanel").hidden=true;$("activityForm").querySelector('[type="submit"]').textContent="ثبت در تاریخچه";toast("تاریخچه فعالیت به‌روزرسانی شد.");await loadActivity();await loadOverview();}catch(err){toast(err.message,true);}};
   $("loginForm").onsubmit=async e=>{e.preventDefault();$("authError").textContent="";try{const d=await api("login",{method:"POST",body:JSON.stringify(payload(e.currentTarget))});showApp(d.user);}catch(err){$("authError").textContent=err.message;}};
   $("setupForm").onsubmit=async e=>{e.preventDefault();$("authError").textContent="";try{await api("setup",{method:"POST",body:JSON.stringify(payload(e.currentTarget))});toast("حساب مدیر ساخته شد. حالا وارد شوید.");$("setupBox").hidden=true;$("loginForm").elements.username.value=e.currentTarget.elements.username.value;}catch(err){$("authError").textContent=err.message;}};
-  $("logoutBtn").onclick=async()=>{try{await api("logout",{method:"POST"});}finally{showAuth();}};
+  $("logoutBtn").onclick=async()=>{try{await api("logout",{method:"POST"});}catch(err){toast("خروج از سرور تأیید نشد: "+err.message,true);}finally{window.location.reload();}};
   $("showSetup").onclick=()=>$("setupBox").hidden=!$("setupBox").hidden;
 
   async function init(){
