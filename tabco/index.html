@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="ui.css">
 </head>
 <body data-page="home">
   <div class="page-loader" id="pageLoader" role="status" aria-label="در حال بارگذاری"><div class="page-loader-inner"><div class="page-loader-mark">TABCO<span>.</span></div><div class="page-loader-spinner" aria-hidden="true"></div><div class="page-loader-caption">در حال آماده‌سازی صفحه…</div></div></div>
@@ -51,7 +52,7 @@
       </div>
       <div class="hero-media reveal">
         <div class="media-frame glass"><div class="media-topline"><span data-i18n="video_label">نمای نزدیک از محصول</span><span class="media-pill">TABCO / PRODUCT</span></div>
-          <video controls playsinline preload="metadata" poster="assets/logo.jpeg" aria-label="ویدیوی معرفی محصول"><source src="assets/1.mp4" type="video/mp4" />مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.</video>
+          <video controls playsinline preload="none" poster="assets/logo.jpeg" aria-label="ویدیوی معرفی محصول"><source src="assets/1.mp4" type="video/mp4" />مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.</video>
           <div class="media-caption"><span class="caption-mark">T</span><div><strong data-i18n="video_caption">کیفیت در هر مقطع</strong><small data-i18n="video_subcaption">چارپهلوی ویژه صنعت گریتینگ</small></div><span class="caption-arrow">↗</span></div>
         </div>
         <div class="floating-chip"><span class="chip-symbol">⌁</span><div><strong data-i18n="capacity">۱ تن</strong><small data-i18n="capacity_desc">توان تولید در ۴ ساعت</small></div></div>
@@ -96,7 +97,7 @@
           <span class="catalog-step">۱ · محصول</span>
           <h3>چارپهلوی تابیده مخصوص گریتینگ</h3>
           <p>این محصول ماده اولیه‌ای است که تولیدکنندگان برای ساخت گریتینگ صنعتی استفاده می‌کنند.</p>
-          <video controls playsinline preload="metadata" poster="assets/logo.jpeg" aria-label="ویدیوی محصول چارپهلوی تابیده"><source src="assets/1.mp4" type="video/mp4">مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.</video>
+          <video controls playsinline preload="none" poster="assets/logo.jpeg" aria-label="ویدیوی محصول چارپهلوی تابیده"><source src="assets/1.mp4" type="video/mp4">مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.</video>
           <div class="catalog-simple-note"><strong>به چه دردی می‌خورد؟</strong><span>برای کارگاه‌ها و شرکت‌هایی که گریتینگ تولید می‌کنند یا در پروژه‌های صنعتی به آن نیاز دارند.</span></div>
         </article>
         <article class="catalog-column catalog-specs glass reveal">
@@ -145,7 +146,8 @@
       </div></section>
   </main>
   <footer class="footer"><a class="footer-brand" href="#product">TABCO<span class="brand-dot">.</span></a><p data-i18n="footer_text">چارپهلوی ویژه صنعت گریتینگ · تولید دقیق برای نیازهای صنعتی</p><a class="text-link" href="analysis.html" data-i18n="nav_analysis">تحلیل کسب‌وکار</a><span>© <span id="year"></span> TABCO</span></footer>
-  <script src="loader.js"></script>
+  <script src="ui.js"></script>
+<script src="loader.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
