@@ -63,3 +63,12 @@ html .hero{min-height:0;padding-top:24px}
 .hero-sizes a{display:inline-block;margin:0 0 6px 6px;padding:7px 14px;border:1px solid var(--brand);border-radius:99px;color:var(--brand);font-weight:700;direction:ltr}
 .hero-sizes a:hover{background:var(--brand);color:var(--on-brand)}
 .hero video{width:100%;height:min(60vh,440px);object-fit:cover;border-radius:16px}
+html:root,html:root[data-theme="light"]{--line:var(--border);--surface:var(--panel-solid);--accent:var(--brand)}
+.p2-card,.p3-card,.p3-panel,.p3-step{box-shadow:var(--shadow)}
+html main>section:nth-of-type(n){content-visibility:visible}
+.ui-quote[hidden]{display:none}
+html .metrics,html .advantages-section,html .specs-section,html .catalog-section,html #catalog{margin-top:0;margin-bottom:40px}
+html .contact-section{margin-bottom:32px;padding:32px}
+html .section-heading{margin-bottom:20px}
+html .hero{padding-bottom:28px}
+@media(min-width:701px){html .p2-section,html .p3-section{margin-top:28px;margin-bottom:28px}}

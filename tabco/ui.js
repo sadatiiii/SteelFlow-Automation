@@ -27,6 +27,7 @@
   menu.onclick = () => drawer.showModal();
   close.onclick = () => drawer.close();
   drawer.onclick = e => { if (e.target === drawer || e.target.closest("a")) drawer.close(); };
+  quote.hidden = location.pathname.includes("/inquiry");
   back.onclick = () => {
     if (document.referrer.startsWith(base.href) && history.length > 1) history.back();
     else location.href = url("index.html");
