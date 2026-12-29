@@ -5,7 +5,7 @@
   const el = (tag, cls, props = {}) => Object.assign(document.createElement(tag), { className: cls }, props);
   const header = el("header", "ui-header"), row = el("div", "ui-row"), nav = el("nav", "ui-nav");
   const back = el("button", "ui-btn", { type: "button" });
-  const brand = el("a", "ui-brand", { href: url("index.html"), textContent: "TABCO" });
+  const brand = el("a", "ui-brand", { href: url("index.html"), innerHTML: `<img src="${url("assets/logo.jpeg")}" alt="TABCO">` });
   const theme = el("button", "ui-btn", { type: "button" });
   const home = location.pathname === base.pathname || location.pathname === base.pathname + "index.html";
   back.hidden = home;
@@ -24,18 +24,19 @@
   const label = () => {
     const en = root.lang === "en", dark = root.dataset.theme === "dark";
     links.forEach(a => a.textContent = en ? a.dataset.en : a.dataset.fa);
-    back.textContent = en ? "Back" : "بازگشت";
+    back.textContent = en ? "Back →" : "بازگشت ←";
     theme.textContent = dark ? (en ? "Light theme" : "تم روشن") : (en ? "Dark theme" : "تم تیره");
   };
   const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
   const apply = t => { root.dataset.theme = t; try { localStorage.setItem(KEY, t); } catch {} label(); };
   theme.onclick = () => apply(root.dataset.theme === "dark" ? "light" : "dark");
-  row.append(back, brand, nav, theme);
+  row.append(brand, nav, theme);
   const lang = document.getElementById("langToggle");
   if (lang) row.append(lang);
+  row.append(back);
   header.append(row);
   const sections = document.querySelectorAll('header.topbar nav a[href^="#"]');
-  if (sections.length) { const sub = el("nav", "ui-sub"); sub.append(...sections); header.append(sub); }
+  if (sections.length) { const sub = el("nav", "ui-sub"); sub.append(...sections); row.insertBefore(sub, theme); }
   document.body.prepend(header);
   apply(read() || "light");
   new MutationObserver(label).observe(root, { attributeFilter: ["lang", "data-theme"] });

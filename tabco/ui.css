@@ -16,3 +16,24 @@ header.topbar,header.ui-header~* header.topbar,body:not([data-loader-wait]) #pag
 html .btn.primary,html .inquiry-submit{background:var(--brand);color:var(--on-brand)}
 @media(max-width:700px){.ui-row{flex-wrap:wrap}.ui-nav{order:2;flex-basis:100%}.ui-brand{flex:1}}
 .back-link{display:none!important}html a.btn.primary,html a.btn.primary *{color:var(--on-brand)!important}
+
+.ui-header{top:8px;margin:8px auto 0;width:min(1240px,calc(100% - 20px));padding:6px 12px;border:1px solid #ffffff55;border-radius:22px;background:color-mix(in srgb,var(--panel-solid) 58%,transparent);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);box-shadow:var(--shadow),inset 0 1px 0 #ffffff66}
+:root[data-theme="dark"] .ui-header{border-color:#ffffff1f;box-shadow:var(--shadow),inset 0 1px 0 #ffffff14}
+.ui-brand img{display:block;width:44px;height:44px;border-radius:50%;object-fit:cover}
+.ui-sub{border-inline-start:1px solid var(--border);padding-inline-start:8px;font-size:.8rem}
+.ui-nav{flex:1 0 auto}.ui-btn{border-radius:999px}
+@media(max-width:1100px){.ui-nav{flex:1 1 0}.ui-sub{display:none}}
+@media(max-width:700px){.ui-nav{flex-basis:100%}}
+html a.btn:not(.secondary),html a.btn:not(.secondary) *{color:var(--on-brand)!important}
+.media-frame::before,.media-frame::after{display:none}.media-frame .weight-panel{border:0}
+html{scroll-padding-top:80px}
+html #catalog{margin:0 auto 40px;scroll-margin-top:76px}
+#catalog .catalog-page-heading{margin:8px auto}#catalog .catalog-page-heading h2{font-size:1.3rem;margin:0}#catalog .catalog-page-heading :is(p,.eyebrow),#catalog .catalog-column>p,#catalog .catalog-order-steps span,#catalog .catalog-small-note,#catalog .catalog-simple-note{display:none}
+#catalog .catalog-column{padding:14px;gap:8px}#catalog h3{font-size:1rem;margin:0}
+#catalog video{aspect-ratio:auto;height:250px;min-height:0;margin:0;object-fit:contain}
+#catalog .catalog-size-grid{grid-template-columns:repeat(2,1fr);gap:6px}#catalog .catalog-size-grid>div{padding:6px 10px}
+#catalog .catalog-known-weights>div{padding:4px 0}#catalog .catalog-order-steps{margin:0}
+.calc{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;padding:24px;border:1px solid var(--border);border-radius:20px;background:var(--panel)}
+.calc label{display:block;margin-bottom:14px}.calc output{float:left;font-weight:800;color:var(--brand)}.calc input{width:100%;accent-color:var(--brand)}
+.calc .p2-result{margin:0;display:grid;place-content:center;text-align:center;background:var(--bg2);border-radius:16px;padding:20px}.calc .p2-result strong{font-size:2.6rem;color:var(--brand)}
+@media(max-width:700px){.calc{grid-template-columns:1fr}}
