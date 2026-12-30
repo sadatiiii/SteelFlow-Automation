@@ -4,7 +4,7 @@
   const el = (tag, cls, props = {}) => Object.assign(document.createElement(tag), { className: cls }, props);
   const icon = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="${d}"/></svg>`;
   const home = location.pathname === base.pathname || location.pathname === base.pathname + "index.html";
-  const header = el("header", "ui-header", { dir: "rtl" }), row = el("div", "ui-row");
+  const header = el("header", "ui-header"), row = el("div", "ui-row");
   const drawer = el("dialog", "ui-drawer"), list = el("nav", "");
   const brand = el("a", "ui-brand", { href: url("index.html"), innerHTML: `<img src="${url("assets/logo-small.jpg")}" alt="TABCO" width="40" height="40">` });
   const quote = el("a", "ui-quote", { href: url("inquiry/") });
@@ -32,7 +32,7 @@
     if (document.referrer.startsWith(base.href) && history.length > 1) history.back();
     else location.href = url("index.html");
   };
-  row.append(back, menu, brand, el("span", "ui-space"), quote);
+  row.append(menu, brand, back, el("span", "ui-space"), quote);
   const lang = document.getElementById("langToggle");
   if (lang) row.append(lang);
   row.append(theme);
@@ -50,7 +50,7 @@
   const label = () => {
     const en = root.lang === "en", dark = root.dataset.theme === "dark";
     drawer.querySelectorAll("[data-fa]").forEach(a => a.textContent = en ? a.dataset.en : a.dataset.fa);
-    drawer.dir = en ? "ltr" : "rtl";
+    drawer.dir = header.dir = en ? "ltr" : "rtl";
     quote.textContent = en ? "Get a quote" : "استعلام قیمت";
     theme.setAttribute("aria-checked", dark);
     theme.setAttribute("aria-label", en ? "Dark theme" : "تم تیره");
