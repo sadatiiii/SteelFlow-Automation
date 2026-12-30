@@ -72,3 +72,15 @@ html .contact-section{margin-bottom:32px;padding:32px}
 html .section-heading{margin-bottom:20px}
 html .hero{padding-bottom:28px}
 @media(min-width:701px){html .p2-section,html .p3-section{margin-top:28px;margin-bottom:28px}}
+html .contact-section::after{content:none}
+html .ui-header{padding:3px 8px;width:min(1160px,calc(100% - 24px))}
+.ui-header .ui-btn{min-height:32px;height:32px;font-size:.8rem;padding:0 10px}.ui-header .ui-icon{width:32px;padding:0}
+.ui-header .ui-brand{margin:0}.ui-header .ui-brand img{width:34px;height:34px}
+.ui-header .ui-quote{padding:2px 12px;font-size:.82rem}
+.ui-header .ui-switch{transform:scale(.9)}
+html .ui-drawer{position:fixed;top:0;bottom:0;left:auto;right:0;margin:0 0 0 auto;transform:translateX(100%);transition:transform .32s ease,overlay .32s allow-discrete,display .32s allow-discrete}
+html .ui-drawer[open]{transform:none}
+.ui-drawer::backdrop{background:#0000;transition:background .32s,overlay .32s allow-discrete,display .32s allow-discrete}
+.ui-drawer[open]::backdrop{background:#0007}
+@starting-style{html .ui-drawer[open]{transform:translateX(100%)}.ui-drawer[open]::backdrop{background:#0000}}
+@media(prefers-reduced-motion:reduce){html .ui-drawer,.ui-drawer::backdrop{transition:none}}
