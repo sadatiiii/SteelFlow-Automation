@@ -70,3 +70,4 @@
   const select = document.querySelector('select[name="product_size"]');
   if (size && select) select.value = `${size}x${size} mm`;
 })();
+window.addEventListener("pageshow", e => { if (e.persisted) location.reload(); });

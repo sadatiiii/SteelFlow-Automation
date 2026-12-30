@@ -37,8 +37,8 @@
       (lang === "fa" ? "نوع درخواست: " : "Request type: ") + (detailLabels[data.request_type] || data.request_type),
       (lang === "fa" ? "ابعاد: " : "Dimensions: ") + (data.product_size || (lang === "fa" ? "نیازمند مشاوره" : "To be discussed")),
       data.quantity ? (lang === "fa" ? "مقدار: " : "Quantity: ") + data.quantity + " " + data.unit : ""
-    ].filter(Boolean).join("\\n");
-    data.note = [structured, data.note].filter(Boolean).join("\\n\\n").slice(0,3000);
+    ].filter(Boolean).join("\n");
+    data.note = [structured, data.note].filter(Boolean).join("\n\n").slice(0,3000);
     try {
       const response=await fetch("/api/inquiries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
       const result=await response.json().catch(()=>({}));
