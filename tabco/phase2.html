@@ -8,7 +8,7 @@
 <style>
 .p2-wrap{max-width:1180px;margin:auto;padding:34px 22px 80px}.p2-hero{padding:34px;border:1px solid var(--line,#ffffff20);border-radius:22px;background:var(--surface,rgba(255,255,255,.04));margin:28px 0}.p2-hero h1{font-size:clamp(2rem,4vw,3.4rem);line-height:1.4}.p2-section{margin:44px 0}.p2-section h2{font-size:1.8rem;margin-bottom:12px}.p2-muted{opacity:.78;line-height:2}.p2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.p2-card{padding:20px;border:1px solid var(--line,#ffffff20);border-radius:16px;background:var(--surface,rgba(255,255,255,.035));line-height:2}.p2-card h3{margin:0 0 8px;font-size:1.08rem}.p2-tag{display:inline-block;padding:3px 10px;border-radius:30px;background:color-mix(in srgb,var(--brand) 10%,transparent);color:var(--accent,var(--brand));font-size:.82rem;margin-bottom:10px}.p2-table{width:100%;border-collapse:collapse;line-height:1.9}.p2-table th,.p2-table td{padding:12px;border-bottom:1px solid var(--line,#ffffff20);text-align:right;vertical-align:top}.p2-table th{opacity:.8}.p2-canvas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.p2-canvas .p2-card{min-height:160px}.p2-canvas .wide{grid-column:span 2}.p2-flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}.p2-flow span{flex:1;min-width:130px;padding:14px;border:1px solid var(--line,#ffffff25);border-radius:12px;text-align:center}.p2-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:18px}.p2-form label{display:grid;gap:6px}.p2-form input{width:100%;padding:12px;border:1px solid var(--line,#ffffff35);border-radius:10px;background:transparent;color:inherit;font:inherit}.p2-result{margin-top:16px;padding:16px;border-radius:12px;background:color-mix(in srgb,var(--brand) 10%,transparent);line-height:2}.p2-note{border-right:3px solid var(--accent,var(--brand));padding:12px 16px;background:color-mix(in srgb,var(--brand) 10%,transparent);line-height:2;margin:16px 0}.p2-footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line,#ffffff20);opacity:.75;font-size:.9rem}@media(max-width:800px){.p2-canvas{grid-template-columns:repeat(2,minmax(0,1fr))}.p2-canvas .wide{grid-column:span 1}.p2-table{font-size:.9rem;display:block;overflow-x:auto}}
 </style>
-  <link rel="stylesheet" href="ui.css?v=10">
+  <link rel="stylesheet" href="ui.css?v=11">
 </head>
 <body data-page="analysis">
   <header class="topbar glass">
@@ -39,6 +39,7 @@
 <article class="p2-card"><h3>کاهش ریسک ابهام</h3><p>نمایش صریح اطلاعات معلوم و نامعلوم، از برداشت اشتباه درباره قیمت، موجودی، زمان تحویل یا مشخصات تأییدنشده جلوگیری می‌کند.</p></article>
 </div>
 <p class="p2-note">هزینه مبادله در این تحلیل شامل زمان جست‌وجو، جمع‌آوری اطلاعات، مذاکره و هماهنگی، بررسی اعتبار و پیگیری است. هیچ درصد صرفه‌جویی از پیش فرض نشده است؛ ماشین‌حساب پایین فقط بر اساس ورودی‌های کاربر برآورد می‌کند.</p>
+<h3>ارزش کاربردی و ارزش مبادله‌ای</h3><div class="p2-table-wrap" style="overflow-x:auto"><table class="p2-table"><thead><tr><th>نوع ارزش</th><th>در TABCO</th></tr></thead><tbody><tr><td>ارزش کاربردی</td><td>چارپهلوی یکنواخت برای تولید گریتینگ؛ در کانال دیجیتال، دسترسی سریع به ابعاد و ثبت روشن نیاز.</td></tr><tr><td>ارزش مبادله‌ای</td><td>بهای محصول که پس از استعلام توافق می‌شود. استفاده از سایت رایگان است؛ خریدار فقط زمان تکمیل فرم را صرف می‌کند و در برابر آن رفت‌وبرگشت کمتری انتظار دارد (فرضیه).</td></tr></tbody></table></div>
 </section>
 
 <section class="p2-section" id="intermediary">
@@ -50,6 +51,7 @@
 <article class="p2-card"><h3>۴) تسهیل مبادله (Facilitation)</h3><p>ثبت درخواست، ساخت رکورد سفارش، ثبت فعالیت و آماده‌سازی پیش‌نویس ایمیل، مراحل اداری آغاز همکاری را پشتیبانی می‌کند. توافق و پرداخت خارج از سایت است.</p></article>
 </div>
 <div class="p2-card" style="margin-top:14px"><h3>آیا دور زدن پلتفرم تهدید است؟</h3><p>چون TABCO بازارگاه مستقل و چندطرفه نیست و خریدار مستقیماً با عرضه‌کننده ارتباط می‌گیرد، «دور زدن پلتفرم» به معنای کلاسیک بازارگاه مسئله اصلی نیست. بااین‌حال پس از معرفی اولیه ممکن است ادامه تعامل خارج از وب‌سایت انجام شود. ارزش ماندگار کانال باید در سوابق درخواست، نسخه‌های مکاتبه، وضعیت پیگیری، پاسخ‌گویی و خدمات پس از فروش باشد؛ نه قفل‌کردن اطلاعات تماس یا جلوگیری مصنوعی از ارتباط مستقیم.</p></div>
+<h3>تطبیق با چهار کارکرد واسطه در درس</h3><div class="p2-table-wrap" style="overflow-x:auto"><table class="p2-table"><thead><tr><th>کارکرد</th><th>سازوکار TABCO</th></tr></thead><tbody><tr><td>کاهش تعداد تعاملات</td><td>اطلاعات پایه و فرم در یک صفحه است و پرسش‌های تکراری کمتر می‌شود.</td></tr><tr><td>مقیاس‌پذیری</td><td>یک سایت و دیتابیس می‌تواند درخواست خریداران زیادی را هم‌زمان ثبت کند؛ ظرفیت تولید محدودیت جداگانه است.</td></tr><tr><td>تخصص</td><td>تمرکز بر چارپهلوی گریتینگ با ابعاد و وزن‌های اعلام‌شده.</td></tr><tr><td>کاهش ریسک</td><td>اعتبارسنجی ورودی، سابقه مکتوب درخواست و تأیید انسانی پیش از ارسال ایمیل.</td></tr></tbody></table></div><p><b>واسطه ارزش‌آفرین، نه دلال غیرمولد:</b> کانال متعلق به خود تولیدکننده است، کارمزدی اضافه نمی‌کند و اطلاعات و پیگیری می‌افزاید.</p><p><b>سازوکارهای کاهش دور زدن:</b> شماره پیگیری و سابقه هر درخواست، ثبت مشخصات و قیمت توافق‌شده در پیش‌فاکتور، و اولویت پیگیری برای درخواست‌های ثبت‌شده در سامانه. (دو مورد آخر پیشنهادی‌اند و هنوز پیاده‌سازی نشده‌اند.)</p>
 </section>
 
 <section class="p2-section" id="canvas">
@@ -88,6 +90,7 @@
 <h3 style="margin-top:24px">رقابت و همکاری هم‌زمان؛ تعارضی وجود ندارد</h3>
 <div class="p2-card"><p>این شرکت‌ها در بازار فروش گریتینگ نهایی می‌توانند رقیب باشند؛ اما در زنجیره تأمین، مصرف‌کننده مواد اولیه‌اند. بنابراین TABCO می‌تواند به‌جای تمرکز صرف بر رقابت با آن‌ها، آن‌ها را به‌عنوان مشتریان بالقوه B2B برای فروش چارپهلوی پیچشی نیز هدف بگیرد. یک شرکت ممکن است در محصول نهایی رقیب باشد و در خرید ماده اولیه مشتری.</p><p><strong>فرضیه تجاری قابل آزمون:</strong> اگر ابعاد، تلرانس، خواص مکانیکی، کیفیت سطح و قیمت چارپهلوی TABCO با نیاز خط تولید این سازندگان سازگار باشد، خرید مواد اولیه از TABCO می‌تواند برایشان توجیه داشته باشد. هیچ‌یک از منابع بررسی‌شده ثابت نمی‌کند که این سه شرکت در حال حاضر از TABCO خرید می‌کنند یا حتماً خریدار خواهند شد.</p></div>
 <div class="p2-note"><strong>محدودیت تحلیل:</strong> اطلاعات محصولات از وب‌سایت شرکت‌ها و معرفی‌های صنعتی عمومی استخراج شده است؛ قیمت، ظرفیت قابل‌فروش، سهم بازار، کیفیت مقایسه‌ای و سیاست خرید مواد اولیه آن‌ها به‌طور مستقل راستی‌آزمایی نشده است. گام بعدی تحلیل رقابتی، استعلام مشخصات خرید و شرایط همکاری از واحد بازرگانی هر شرکت است.</div>
+<h3>جدول مقایسه</h3><div class="p2-table-wrap" style="overflow-x:auto"><table class="p2-table"><thead><tr><th>گزینه</th><th>نقطه قوت</th><th>نقطه ضعف یا ناشناخته</th><th>وجه تمایز TABCO</th></tr></thead><tbody><tr><td>آسا گریتینگ</td><td>تولید دستی و الکتروفورج</td><td>فرایند استعلام و زمان پاسخ بررسی نشده</td><td>تمرکز بر ماده اولیه</td></tr><tr><td>تشفا</td><td>سبد محصولات مرتبط</td><td>قیمت و ظرفیت بررسی نشده</td><td>تمرکز بر ماده اولیه</td></tr><tr><td>دژآهن پارسه</td><td>تنوع جنس و محصول</td><td>تأمین چارپهلو بررسی نشده</td><td>تمرکز بر ماده اولیه</td></tr><tr><td>تماس و واسطه سنتی</td><td>آشنا و مستقیم</td><td>اطلاعات پراکنده و پیگیری دستی</td><td>ثبت و پیگیری متمرکز</td></tr></tbody></table></div>
 </section>
 
 <section class="p2-section" id="mvp">
@@ -128,7 +131,7 @@
 </section>
 <div class="p2-footer">TABCO · پرونده تحلیلی فاز دوم · فرضیه‌ها از داده‌های تأییدشده تفکیک شده‌اند. این صفحه جایگزین تأیید فنی و تجاری اطلاعات محصول نیست.</div>
 </main>
-<script src="ui.js?v=10"></script>
+<script src="ui.js?v=11"></script>
 <script src="phase2.js?v=3"></script>
 <script src="script.js"></script>
 </body></html>

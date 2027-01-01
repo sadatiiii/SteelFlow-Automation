@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101714">
-  <title>فرم استعلام قیمت | TABCO</title>
+  <title>فرم درخواست همکاری | TABCO</title>
   <meta name="description" content="فرم تماس و درخواست همکاری با TABCO">
   <link rel="stylesheet" href="../styles.css?v=9">
   <link rel="stylesheet" href="inquiry.css">
-  <link rel="stylesheet" href="../ui.css?v=10">
+  <link rel="stylesheet" href="../ui.css?v=11">
 </head>
 <body data-page="inquiry">
   <header class="topbar glass inquiry-topbar">
@@ -28,7 +28,7 @@
     <section class="inquiry-shell glass">
       <div class="inquiry-heading">
         <span class="eyebrow" data-t="eyebrow">شروع یک همکاری</span>
-        <h1 data-t="title">فرم استعلام قیمت</h1>
+        <h1 data-t="title">فرم درخواست همکاری</h1>
         <p data-t="intro">برای بررسی درخواست شما، اطلاعات زیر را تکمیل کنید. همکاران ما پس از بررسی با شما ارتباط می‌گیرند.</p>
       </div>
 
@@ -37,11 +37,13 @@
         <label><span data-t="company">نام شرکت *</span><input name="company_name" required minlength="2" maxlength="160" autocomplete="organization"></label>
         <label><span data-t="email">آدرس ایمیل *</span><input name="email" type="email" required autocomplete="email"></label>
         <label><span data-t="phone">شماره تماس</span><input name="phone" type="tel" maxlength="50" autocomplete="tel"></label>
+        <label><span data-t="country">کشور</span><input name="country" maxlength="100" autocomplete="country-name"></label>
+        <label><span data-t="city">شهر</span><input name="city" maxlength="100" autocomplete="address-level2"></label>
+        <label class="full"><span data-t="website">وب‌سایت شرکت</span><input name="website" type="url" maxlength="300" placeholder="https://"></label>
         <label><span data-t="requestType">نوع درخواست</span><select name="request_type"><option value="quotation" data-t="requestQuote">استعلام قیمت</option><option value="meeting" data-t="requestMeeting">درخواست جلسه / مذاکره</option><option value="technical" data-t="requestTechnical">پرسش فنی</option></select></label>
         <label><span data-t="size">ابعاد موردنیاز</span><select name="product_size"><option value="" data-t="sizeAny">نیازمند مشاوره</option><option value="4x4 mm">4×4 mm</option><option value="5x5 mm">5×5 mm</option><option value="6x6 mm">6×6 mm</option><option value="8x8 mm">8×8 mm</option><option value="10x10 mm">10×10 mm</option></select></label>
         <label><span data-t="quantity">مقدار تقریبی</span><input name="quantity" type="number" min="1" step="any" inputmode="decimal" placeholder="مثلاً 1000"></label>
         <label><span data-t="unit">واحد مقدار</span><select name="unit"><option value="kg">کیلوگرم</option><option value="tonne">تن</option></select></label>
-        <details class="more-fields"><summary data-t="more">اطلاعات تکمیلی (اختیاری)</summary><div><label class="full"><span data-t="website">وب‌سایت شرکت</span><input name="website" type="url" maxlength="300" placeholder="https://"></label><label><span data-t="country">کشور</span><input name="country" maxlength="100" autocomplete="country-name"></label><label><span data-t="city">شهر</span><input name="city" maxlength="100" autocomplete="address-level2"></label></div></details>
         <label class="full"><span data-t="note">توضیحات / نیاز پروژه</span><textarea name="note" rows="5" maxlength="3000"></textarea></label>
         <button class="btn inquiry-submit" type="submit" id="submitButton" data-t="submit">ارسال درخواست <span>↗</span></button>
         <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
@@ -51,7 +53,7 @@
   </main>
 
   <footer class="footer"><a class="footer-brand" href="../index.html">TABCO<span class="brand-dot">.</span></a><p>© <span id="year"></span> TABCO</p><a href="../privacy/" class="text-link" data-t="privacy">حریم خصوصی</a></footer>
-  <script src="../ui.js?v=10"></script>
+  <script src="../ui.js?v=11"></script>
 <script src="inquiry.js"></script>
 </body>
 </html>

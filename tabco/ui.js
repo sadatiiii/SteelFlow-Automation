@@ -21,6 +21,10 @@
       if (location.pathname === new URL(a.href).pathname) a.setAttribute("aria-current", "page");
       list.append(a);
     });
+  [["inquiry/","محصول (MVP)","Product (MVP)"],["analysis.html","پرونده تحلیلی کسب‌وکار","Business analysis"]].forEach(([p, fa, en]) => {
+    const first = [...list.children].find(a => a.href === url(p));
+    if (first) list.insertBefore(tr(el("h4", ""), fa, en), first);
+  });
   const sections = document.querySelectorAll('header.topbar nav a[href^="#"]');
   if (sections.length) { const sub = el("div", "ui-sections"); sub.append(...sections); list.append(sub); }
   drawer.append(close, list);
@@ -41,7 +45,7 @@
   document.body.append(drawer);
 
   // English text for the parts of the home page that have no data-i18n key
-  const EN = {"استعلام قیمت":"Get a quote", "۵": "5", "۱": "1", "۴–۱۰": "4–10", "اطلاعات محصول را ساده و مرحله‌به‌مرحله ببینید؛ برای شروع خرید نیازی به دانش فنی پیچیده نیست.": "Simple product information. No technical expertise needed to start.", "این محصول ماده اولیه‌ای است که تولیدکنندگان برای ساخت گریتینگ صنعتی استفاده می‌کنند.": "Raw material that manufacturers use to make industrial grating.", "به چه دردی می‌خورد؟": "What is it for?", "برای کارگاه‌ها و شرکت‌هایی که گریتینگ تولید می‌کنند یا در پروژه‌های صنعتی به آن نیاز دارند.": "For workshops and companies that make grating or need it in industrial projects.", "اندازه موردنیازتان را انتخاب کنید. اگر مطمئن نیستید، می‌توانید درخواست راهنمایی ثبت کنید.": "Choose your size. If unsure, ask us for advice.", "لازم نیست اصطلاحات فنی را بدانید. کافی است اندازه و مقدار تقریبی موردنیازتان را بگویید.": "Just tell us the size and approximate quantity.", "یکی از اندازه‌های بالا یا گزینه «نیاز به راهنمایی» را انتخاب کنید.": "Choose a size above or ask for advice.", "اگر مقدار دقیق را نمی‌دانید، حدود آن را وارد کنید.": "An estimate is fine.", "کارشناس فروش پس از بررسی، قیمت و زمان تحویل را اعلام می‌کند.": "Sales will confirm price and delivery time.", "کاتالوگ محصولات":"Product catalog","مشاهده کاتالوگ محصولات":"View product catalog","مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.":"Your browser cannot play this video.","تن":"tonne","راهنمای انتخاب و سفارش":"Selection and ordering guide","۱ · محصول":"1 · Product","چارپهلوی تابیده مخصوص گریتینگ":"Twisted square bar for grating","۲ · انتخاب اندازه":"2 · Choose a size","چه اندازه‌هایی داریم؟":"Available sizes","میلی‌متر":"mm","۴ × ۴":"4 × 4","۵ × ۵":"5 × 5","۶ × ۶":"6 × 6","۸ × ۸":"8 × 8","۱۰ × ۱۰":"10 × 10","وزن اعلام‌شده سایز ۵×۵":"Stated weight, 5×5","وزن اعلام‌شده سایز ۶×۶":"Stated weight, 6×6","۱۹۲ گرم / مترمربع":"192 g/m²","۲۵۶ گرم / مترمربع":"256 g/m²","وزن سایر اندازه‌ها و امکان تولید، هنگام بررسی درخواست اعلام می‌شود.":"Other weights and availability are confirmed when we review your request.","۳ · برآورد و سفارش":"3 · Quote and order","چطور قیمت بگیرم؟":"How do I get a price?","اندازه را مشخص کنید":"Pick a size","مقدار موردنیاز را بنویسید":"Enter the quantity","قیمت و شرایط را دریافت کنید":"Receive price and terms","ظرفیت تولید اعلام‌شده":"Stated production capacity","۱ تن در ۴ ساعت":"1 tonne in 4 hours","دریافت قیمت و ثبت درخواست":"Get a price","قیمت نهایی به اندازه، مقدار سفارش و شرایط روز بستگی دارد؛ مبلغ تأییدنشده به‌صورت خودکار نمایش داده نمی‌شود.":"The final price depends on size, quantity and current conditions. Unconfirmed prices are not shown.","اندازه موردنیازتان را انتخاب کنید:":"Choose the size you need:"};
+  const EN = {"۵": "5", "۱": "1", "۴–۱۰": "4–10", "اطلاعات محصول را ساده و مرحله‌به‌مرحله ببینید؛ برای شروع خرید نیازی به دانش فنی پیچیده نیست.": "Simple product information. No technical expertise needed to start.", "این محصول ماده اولیه‌ای است که تولیدکنندگان برای ساخت گریتینگ صنعتی استفاده می‌کنند.": "Raw material that manufacturers use to make industrial grating.", "به چه دردی می‌خورد؟": "What is it for?", "برای کارگاه‌ها و شرکت‌هایی که گریتینگ تولید می‌کنند یا در پروژه‌های صنعتی به آن نیاز دارند.": "For workshops and companies that make grating or need it in industrial projects.", "اندازه موردنیازتان را انتخاب کنید. اگر مطمئن نیستید، می‌توانید درخواست راهنمایی ثبت کنید.": "Choose your size. If unsure, ask us for advice.", "لازم نیست اصطلاحات فنی را بدانید. کافی است اندازه و مقدار تقریبی موردنیازتان را بگویید.": "Just tell us the size and approximate quantity.", "یکی از اندازه‌های بالا یا گزینه «نیاز به راهنمایی» را انتخاب کنید.": "Choose a size above or ask for advice.", "اگر مقدار دقیق را نمی‌دانید، حدود آن را وارد کنید.": "An estimate is fine.", "کارشناس فروش پس از بررسی، قیمت و زمان تحویل را اعلام می‌کند.": "Sales will confirm price and delivery time.", "کاتالوگ محصولات":"Product catalog","مشاهده کاتالوگ محصولات":"View product catalog","مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.":"Your browser cannot play this video.","تن":"tonne","راهنمای انتخاب و سفارش":"Selection and ordering guide","۱ · محصول":"1 · Product","چارپهلوی تابیده مخصوص گریتینگ":"Twisted square bar for grating","۲ · انتخاب اندازه":"2 · Choose a size","چه اندازه‌هایی داریم؟":"Available sizes","میلی‌متر":"mm","۴ × ۴":"4 × 4","۵ × ۵":"5 × 5","۶ × ۶":"6 × 6","۸ × ۸":"8 × 8","۱۰ × ۱۰":"10 × 10","وزن اعلام‌شده سایز ۵×۵":"Stated weight, 5×5","وزن اعلام‌شده سایز ۶×۶":"Stated weight, 6×6","۱۹۲ گرم / مترمربع":"192 g/m²","۲۵۶ گرم / مترمربع":"256 g/m²","وزن سایر اندازه‌ها و امکان تولید، هنگام بررسی درخواست اعلام می‌شود.":"Other weights and availability are confirmed when we review your request.","۳ · برآورد و سفارش":"3 · Quote and order","چطور قیمت بگیرم؟":"How do I get a price?","اندازه را مشخص کنید":"Pick a size","مقدار موردنیاز را بنویسید":"Enter the quantity","قیمت و شرایط را دریافت کنید":"Receive price and terms","ظرفیت تولید اعلام‌شده":"Stated production capacity","۱ تن در ۴ ساعت":"1 tonne in 4 hours","دریافت قیمت و ثبت درخواست":"Get a price","قیمت نهایی به اندازه، مقدار سفارش و شرایط روز بستگی دارد؛ مبلغ تأییدنشده به‌صورت خودکار نمایش داده نمی‌شود.":"The final price depends on size, quantity and current conditions. Unconfirmed prices are not shown.","اندازه موردنیازتان را انتخاب کنید:":"Choose the size you need:"};
   const originals = new Map();
   if (home) {
     const walker = document.createTreeWalker(document.body, 4);
@@ -71,30 +75,3 @@
   if (size && select) select.value = `${size}x${size} mm`;
 })();
 window.addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
-
-(() => {
-  const main = document.querySelector("main");
-  if (!main) return;
-  main.id ||= "content";
-  const skip = Object.assign(document.createElement("a"), { className: "ui-skip", href: "#" + main.id, textContent: "پرش به محتوا" });
-  document.body.prepend(skip);
-  const items = [...main.querySelectorAll("section[id]")].map(s => [s, s.querySelector("h2")]).filter(x => x[1]);
-  if (!/analysis|phase/.test(location.pathname) || items.length < 3) return;
-  const toc = Object.assign(document.createElement("nav"), { className: "ui-toc" });
-  toc.setAttribute("aria-label", "فهرست صفحه");
-  const links = new Map(items.map(([section, title]) => {
-    const a = Object.assign(document.createElement("a"), { href: "#" + section.id, textContent: title.textContent.replace(/^[\s\d۰-۹.]+/, "") });
-    toc.append(a); return [section, a];
-  }));
-  const top = Object.assign(document.createElement("button"), { className: "ui-top", type: "button", textContent: "↑" });
-  top.setAttribute("aria-label", "بازگشت به بالا");
-  top.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
-  main.prepend(toc); document.body.append(top);
-  const spy = new IntersectionObserver(list => list.forEach(e => {
-    if (!e.isIntersecting) return;
-    links.forEach(a => a.removeAttribute("aria-current"));
-    const a = links.get(e.target); a.setAttribute("aria-current", "true");
-    toc.scrollTo({ left: a.offsetLeft - toc.clientWidth / 2, behavior: "smooth" });
-  }), { rootMargin: "-35% 0px -60% 0px" });
-  items.forEach(([s]) => spy.observe(s));
-})();
